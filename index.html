@@ -1,0 +1,1979 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>포항제철중 3학년 인생설계하기</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- 마크다운 마크업 파싱을 위한 라이브러리 추가 -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <style>
+        :root {
+            --primary: #4f46e5; /* 신뢰감 주는 클래식 블루 인디고 */
+            --primary-hover: #4338ca;
+            --accent: #d97706; /* 차분하고 정돈된 앰버 골드 */
+            --secondary: #e2e8f0;
+            --secondary-hover: #cbd5e1;
+            --text-dark: #0f172a;
+            --text-light: #475569;
+            --bg-color: #f1f5f9; /* 차분하고 정돈된 미색 배경 */
+            --card-bg: #ffffff;
+            --success: #059669;
+            --border: #cbd5e1;
+            --selected-bg: #f5f3ff;
+            --sparkle-yellow: #eab308;
+        }
+
+        * { 
+            box-sizing: border-box; 
+            margin: 0; 
+            padding: 0; 
+            font-family: 'Pretendard', 'Noto Sans KR', sans-serif; 
+            font-size: 18px; /* 기본 글자 크기를 키워 허전함을 해소 */
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(224, 231, 255, 0.4) 0, transparent 50%),
+                radial-gradient(circle at 100% 100%, rgba(241, 245, 249, 0.4) 0%, rgba(241, 245, 249, 0) 50%);
+            color: var(--text-dark);
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px; /* 더 웅장한 스케일을 위해 가로폭 확장 */
+            background: var(--card-bg);
+            border-radius: 24px;
+            box-shadow: 0 25px 60px rgba(15, 23, 42, 0.08);
+            padding: 60px; /* 내부 여백을 넓혀 고급스러운 공간감 형성 */
+            position: relative;
+            min-height: 850px; /* 빈 여백 느낌을 없애기 위해 기본 높이 확장 */
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+
+        /* 상단 나이 트랙 (걷는 사람) */
+        .age-track {
+            width: 100%;
+            height: 60px; /* 트랙 높이 확장 */
+            background: var(--secondary);
+            border-radius: 30px;
+            margin-bottom: 50px;
+            position: relative;
+            padding: 0 30px;
+            display: flex;
+            align-items: center;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .track-fill {
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            background: linear-gradient(90deg, #e0e7ff 0%, #ede9fe 50%, #fef3c7 100%);
+            border-radius: 30px;
+            transition: width 0.5s ease;
+        }
+
+        .avatar {
+            position: absolute;
+            left: 0%;
+            top: -12px;
+            font-size: 42px; /* 이모지 크기 스케일업 */
+            transition: left 0.5s ease;
+            transform: translateX(-50%);
+            z-index: 5;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+        }
+
+        .age-markers {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            position: absolute;
+            left: 0;
+            padding: 0 30px;
+            z-index: 3;
+            font-size: 16px; /* 텍스트 크기 확대 */
+            font-weight: 700;
+            color: var(--text-light);
+            pointer-events: none;
+        }
+
+        /* 패널 제어 */
+        .step-panel { display: none; flex-direction: column; flex-grow: 1; animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+        .step-panel.active { display: flex; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+        h1, h2 { text-align: center; margin-bottom: 15px; color: var(--text-dark); }
+        h1 { font-size: 46px; font-weight: 800; background: linear-gradient(135deg, #1e3a8a 0%, #4f46e5 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: -0.5px; }
+        h2 { color: #1e293b; font-size: 32px; margin-bottom: 30px; border-left: 8px solid var(--primary); padding-left: 20px; text-align: left; font-weight: 800; }
+
+        /* 버튼 및 카드 그리드 */
+        .grid { display: grid; gap: 20px; margin-bottom: 25px; }
+        .cols-2 { grid-template-columns: repeat(2, 1fr); }
+        .cols-3 { grid-template-columns: repeat(3, 1fr); }
+        .cols-4 { grid-template-columns: repeat(4, 1fr); }
+        .cols-5 { grid-template-columns: repeat(5, 1fr); }
+
+        .btn-card {
+            background: #fff;
+            border: 2px solid var(--border);
+            border-radius: 18px;
+            padding: 24px 18px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.25s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+
+        .btn-card:hover { border-color: var(--primary); background: #fcfcff; transform: translateY(-3px); box-shadow: 0 6px 16px rgba(99, 102, 241, 0.08); }
+        .btn-card.selected {
+            background: var(--selected-bg);
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.2);
+            transform: scale(1.02);
+        }
+        .btn-card h3 { font-size: 20px; color: var(--text-dark); font-weight: 700; }
+        .btn-card p { font-size: 14px; color: var(--text-light); line-height: 1.4; }
+
+        /* 폼 요소 */
+        .input-group { margin-bottom: 25px; }
+        label { display: block; margin-bottom: 10px; font-weight: 700; font-size: 18px; color: var(--text-dark); }
+        input[type="text"], textarea {
+            width: 100%; padding: 18px; border: 2px solid var(--border); border-radius: 14px; font-size: 20px;
+            transition: all 0.2s;
+            background-color: #f8fafc;
+        }
+        input[type="text"]:focus, textarea:focus {
+            background-color: #fff;
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+        }
+
+        /* 네비게이션 버튼 */
+        .nav-buttons {
+            margin-top: auto;
+            padding-top: 35px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .nav-btn {
+            padding: 16px 36px;
+            border-radius: 14px;
+            font-size: 20px;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            transition: 0.2s;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+
+        .btn-prev { background: var(--secondary); color: var(--text-dark); }
+        .btn-prev:hover { background-color: var(--secondary-hover); }
+        .btn-next { background: var(--primary); color: white; }
+        .btn-next:hover { background: var(--primary-hover); }
+
+        /* 정보 박스 */
+        .info-box {
+            background: #f0fdf4; border-left: 5px solid var(--success); padding: 20px; border-radius: 12px; margin-bottom: 25px; font-size: 16px;
+        }
+        .info-box h4 { color: #065f46; margin-bottom: 12px; font-size: 18px; }
+        
+        /* 결과 화면 타임라인 */
+        .timeline { border-left: 4px solid var(--primary); padding-left: 30px; margin-left: 15px; margin-top: 25px; }
+        .timeline-item { position: relative; margin-bottom: 35px; }
+        .timeline-item::before {
+            content: ''; position: absolute; left: -39px; top: 7px; width: 14px; height: 14px; background: white; border: 4px solid var(--primary); border-radius: 50%;
+        }
+
+        /* 커스텀 알림 모달 */
+        .custom-alert {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            border: 2px solid var(--primary);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            z-index: 1000;
+            text-align: center;
+            width: 440px;
+            max-width: 90%;
+            animation: fadeIn 0.3s ease;
+        }
+        .custom-alert p {
+            font-weight: 700;
+            margin-bottom: 25px;
+            color: var(--text-dark);
+            font-size: 18px;
+        }
+        .alert-bg {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.4);
+            z-index: 999;
+        }
+
+        /* ✨ AI 피드백 박스 스타일 */
+        .ai-feedback-box {
+            background: linear-gradient(135deg, #f5f3ff 0%, #edd8fc 100%);
+            border: 1px solid #c084fc;
+            padding: 30px;
+            border-radius: 20px;
+            margin-top: 30px;
+            box-shadow: 0 6px 20px rgba(192, 132, 252, 0.12);
+        }
+        .ai-feedback-box h3 {
+            color: #6b21a8;
+            font-size: 22px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+        }
+        .ai-content {
+            font-size: 16px;
+            color: #4a044e;
+            line-height: 1.8;
+        }
+        .ai-content p { margin-bottom: 12px; }
+        .ai-content ul, .ai-content ol { padding-left: 25px; margin-bottom: 12px; }
+        .ai-content li { margin-bottom: 8px; }
+
+        /* 마지막 한줄 조언 스타일링 */
+        .ai-content .final-advice {
+            margin-top: 25px;
+            padding: 20px;
+            background: #fff;
+            border-radius: 12px;
+            border-left: 6px solid #7c3aed;
+            font-size: 18px;
+            font-weight: 700;
+            color: #4c1d95;
+            box-shadow: 0 4px 12px rgba(124, 58, 237, 0.08);
+        }
+        
+        /* 스피너 애니메이션 */
+        .spinner {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            border: 3px solid rgba(192, 132, 252, 0.3);
+            border-radius: 50%;
+            border-top-color: #6b21a8;
+            animation: spin 1s ease-in-out infinite;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+<!-- 알림 팝업 레이어 -->
+<div class="alert-bg" id="alertBg" onclick="closeAlert()"></div>
+<div class="custom-alert" id="customAlert">
+    <p id="alertMessage">경고 메시지가 여기에 들어갑니다.</p>
+    <button class="nav-btn btn-next" style="padding: 12px 36px; display: inline-block; margin: 0 auto;" onclick="closeAlert()">확인</button>
+</div>
+
+<div class="container">
+    <div class="age-track">
+        <div class="track-fill" id="trackFill"></div>
+        <div class="avatar" id="avatar">🚶</div>
+        <div class="age-markers">
+            <span>현재 (중3)</span>
+            <span>청소년기</span>
+            <span>사회초년생</span>
+            <span>어엿한 사회인</span>
+        </div>
+    </div>
+
+    <!-- STEP 1: 기본 정보 입력 -->
+    <div id="step1" class="step-panel active">
+        <div style="text-align: center; margin-top: 15px; margin-bottom: 15px;">
+            <span style="font-size: 48px; display: inline-block; transform-origin: center bottom;">🚀</span>
+        </div>
+        <h1>포항제철중학교 3학년 인생 설계 로드맵</h1>
+        <p style="text-align: center; color: var(--text-light); font-size: 18px; line-height: 1.8; margin-bottom: 35px; font-weight: 500;">
+            나의 고등학교 지망과 진학 계획을 정하고, 성인으로서 마주할 커리어와 라이프스타일의 이정표를 주도적으로 디자인해 보세요.
+        </p>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin-top: 15px;">
+            <div class="input-group">
+                <label>반 🏫</label>
+                <input type="text" id="classNum" placeholder="예: 1">
+            </div>
+            <div class="input-group">
+                <label>번호 🔢</label>
+                <input type="text" id="stuNum" placeholder="예: 15">
+            </div>
+            <div class="input-group">
+                <label>이름 ✍️</label>
+                <input type="text" id="stuName" placeholder="예: 홍길동">
+            </div>
+        </div>
+        <p style="font-size: 14px; color: var(--text-light); text-align: right; margin-top: -10px; margin-bottom: 25px;">
+            * 제출된 결과는 학교 진로 교육 및 상담의 소중한 기초 자료로 활용됩니다.
+        </p>
+
+        <div class="input-group">
+            <label style="font-size: 18px; font-weight: 700; color: var(--primary);">성별 선택</label>
+            <div class="grid cols-2">
+                <div class="btn-card" id="genderM" onclick="setGender('male', this)" style="padding: 24px;">
+                    <span style="font-size: 32px;">👦</span>
+                    <h3>남학생</h3>
+                    <p style="font-size: 13px; color: var(--text-light); margin-top: 4px;">진로 및 군 복무 단계 과정 진행</p>
+                </div>
+                <div class="btn-card" id="genderF" onclick="setGender('female', this)" style="padding: 24px;">
+                    <span style="font-size: 32px;">👧</span>
+                    <h3>여학생</h3>
+                    <p style="font-size: 13px; color: var(--text-light); margin-top: 4px;">진로 및 커리어 집중 과정 진행</p>
+                </div>
+            </div>
+        </div>
+        <div class="nav-buttons" style="justify-content: flex-end;">
+            <button class="btn-next nav-btn" onclick="validateStep1()" style="padding: 16px 40px;">시작하기 ➔</button>
+        </div>
+    </div>
+
+    <!-- STEP 2: 고등학교 계열 및 상세 학교 선택 -->
+    <div id="step2" class="step-panel">
+        <h2>🏫 고등학교 계열 및 지망 선택</h2>
+        <div class="grid cols-3">
+            <div class="btn-card" onclick="showSchoolList('jasa', this)"><h3>자사고</h3><p>전국 단위 선발 명문</p></div>
+            <div class="btn-card" onclick="showSchoolList('general_pohang', this)"><h3>포항 평준화 일반고</h3><p>시내 지망 순위 배정 (남/여/공학)</p></div>
+            <div class="btn-card" onclick="showSchoolList('general_outer', this)"><h3>비평준화 일반고</h3><p>외곽 읍·면 및 경주 지역</p></div>
+            <div class="btn-card" onclick="showSchoolList('special', this)"><h3>특목고</h3><p>과학 / 외국어 / 예술</p></div>
+            <div class="btn-card" onclick="showSchoolList('meister', this)"><h3>마이스터고</h3><p>산업수요 맞춤형 취업</p></div>
+            <div class="btn-card" onclick="showSchoolList('vocational', this)"><h3>특성화고</h3><p>공업 / 세무 / 보건</p></div>
+        </div>
+        <div style="margin-top: 10px; border-top: 1px dashed var(--border); padding-top: 15px;">
+            <div class="btn-card" onclick="setGED(this)"><h3>📝 검정고시 패스</h3><p>학교 밖 교육과정 경로</p></div>
+        </div>
+
+        <div id="schoolDetailArea" style="margin-top: 25px; display: none; background: #f8fafc; padding: 25px; border-radius: 18px; border: 1px solid var(--border);">
+            <h4 style="margin-bottom: 15px; font-size: 18px; font-weight: 700;">상세 학교를 선택하세요</h4>
+            <div class="grid cols-4" id="schoolGrid"></div>
+            
+            <!-- 추가입력(직접 입력)용 인풋 컨테이너 -->
+            <div id="hsCustomContainer" style="display: none; margin-top: 15px; margin-bottom: 15px;">
+                <label for="hsCustomInput" style="font-weight: 700; margin-bottom: 8px; display: block; color: var(--text-dark);">고등학교 이름 직접 입력</label>
+                <input type="text" id="hsCustomInput" placeholder="예: 경북대학교사범대학부설고등학교" style="width: 100%; padding: 14px; border: 2px solid var(--border); border-radius: 8px; font-size: 18px;">
+            </div>
+
+            <!-- 상세 고등학교 목록 아래 취소 및 초기화 버튼 추가 -->
+            <div style="display: flex; justify-content: flex-end; margin-top: 15px; border-top: 1px dashed var(--border); padding-top: 15px;">
+                <button class="nav-btn btn-prev" style="padding: 10px 24px; font-size: 16px;" onclick="cancelSchoolSelection()">선택 취소 및 뒤로가기</button>
+            </div>
+        </div>
+
+        <div class="nav-buttons">
+            <button class="btn-prev nav-btn" onclick="prevStep(1, 0)">⬅ 이전</button>
+            <button class="btn-next nav-btn" onclick="validateStep2()">다음 단계 ➔</button>
+        </div>
+    </div>
+
+    <!-- STEP 3: 성인 진입 선택 -->
+    <div id="step3" class="step-panel">
+        <h2>🎓 사회인 준비기: 첫 독립적 선택</h2>
+        <p class="desc" style="margin-bottom: 25px; font-size: 18px; color: var(--text-light);">고등학교 졸업 이후 어른으로서 도전하고 싶은 첫 진로 방향을 정해보세요.</p>
+        
+        <!-- 대형 카드 형태: 대학교 진학과 취업 / 기술직 -->
+        <div class="grid cols-2">
+            <div class="btn-card path-btn" style="padding: 35px 25px;" onclick="setPath('college', this)">
+                <i class="fa-solid fa-graduation-cap" style="font-size: 44px; color: var(--primary); margin-bottom: 12px;"></i>
+                <h3>대학교 진학</h3>
+                <p style="margin-top: 6px; font-size: 14px;">대학에서 한 차원 높은 학업과 학문적 전공을 탐구합니다.</p>
+            </div>
+            <div class="btn-card path-btn" style="padding: 35px 25px;" onclick="setPath('job', this)">
+                <i class="fa-solid fa-briefcase" style="font-size: 44px; color: var(--primary); margin-bottom: 12px;"></i>
+                <h3>취업 / 기술직</h3>
+                <p style="margin-top: 6px; font-size: 14px;">산업 전선에서 전문 실무 기술을 발휘해 실리를 도모합니다.</p>
+            </div>
+        </div>
+
+        <!-- 소형 하단 분리 섹션: 공무원 준비와 자영업 / 창업 -->
+        <div style="margin-top: 20px; border-top: 1px dashed var(--border); padding-top: 25px;">
+            <p style="font-size: 15px; color: var(--text-light); margin-bottom: 15px; font-weight: 700; text-align: center;">💡 다른 대안 진로 선택하기</p>
+            <div class="grid cols-2">
+                <div class="btn-card path-btn" style="padding: 20px; flex-direction: row; gap: 20px; justify-content: center;" onclick="setPath('gov', this)">
+                    <i class="fa-solid fa-building-columns" style="font-size: 28px; color: var(--text-light);"></i>
+                    <div style="text-align: left;">
+                        <h3 style="font-size: 16px;">공무원 준비</h3>
+                        <p style="font-size: 12px; color: var(--text-light); margin-top: 3px;">지방직·국가직 등 공직 임용 준비</p>
+                    </div>
+                </div>
+                <div class="btn-card path-btn" style="padding: 20px; flex-direction: row; gap: 20px; justify-content: center;" onclick="setPath('biz', this)">
+                    <i class="fa-solid fa-store" style="font-size: 28px; color: var(--text-light);"></i>
+                    <div style="text-align: left;">
+                        <h3 style="font-size: 16px;">자영업 / 창업</h3>
+                        <p style="font-size: 12px; color: var(--text-light); margin-top: 3px;">나만의 아이디어와 기술로 비즈니스 구상</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- [대학교 진학 상세 입력란] -->
+        <div id="collegeDetail" style="display: none; margin-top: 20px;">
+            <div class="info-box" style="background-color: #f0f9ff; border-left-color: #3b82f6; color: #1e3a8a;">
+                <b>💡 대입 전형 안내:</b> <br>
+                - 수시: 내신 성적과 생기부 중심의 꾸준함 평가 (3학년 1학기까지 반영)<br>
+                - 정시: 수능 시험 위주의 단 한 번의 강력한 실전 결과 중심 평가
+            </div>
+
+            <!-- 대학 학제 세부 선택 단계 추가 -->
+            <label style="font-weight: 700; margin-bottom: 8px; display: block; color: var(--text-dark);">대학 학제 유형 선택</label>
+            <div class="grid cols-3" style="margin-bottom: 25px;">
+                <div class="btn-card college-type-btn" onclick="setCollegeType('전문대 (2/3년제)', this)">
+                    <h3>전문대 (2/3년제)</h3>
+                    <p style="font-size: 12px; margin-top: 2px;">실무 중심 전문 기술 연마</p>
+                </div>
+                <div class="btn-card college-type-btn" onclick="setCollegeType('4년제 대학교', this)">
+                    <h3>4년제 대학교</h3>
+                    <p style="font-size: 12px; margin-top: 2px;">학문적 깊이와 연구 자격 획득</p>
+                </div>
+                <div class="btn-card college-type-btn" onclick="setCollegeType('6년제 대학교', this)">
+                    <h3>6년제 대학교</h3>
+                    <p style="font-size: 12px; margin-top: 2px;">의약학·의료·수의 전문인 역량</p>
+                </div>
+            </div>
+
+            <div id="majorSelectionArea" style="display: none; margin-bottom: 25px;">
+                <label id="majorSectionLabel" style="font-weight: 700; margin-bottom: 8px; display: block; color: var(--text-dark);">희망 전공 계열</label>
+                <!-- 동적으로 채워질 전공 계열 카드 그리드 -->
+                <div class="grid cols-3" id="majorGrid"></div>
+            </div>
+
+            <div id="univInputArea" style="display: none;">
+                <input type="text" id="univName" placeholder="목표 대학교 (예: 포항공대)" style="margin-bottom: 15px;">
+                <input type="text" id="majorName" placeholder="상세 학과 직접 입력 (예: 신소재공학과)" style="margin-top: 15px; margin-bottom: 25px;">
+                
+                <!-- 대학 졸업 후 세부 진로 (취업 vs 대학원) 선택 추가 -->
+                <label style="font-weight: 700; margin-bottom: 8px; display: block; color: var(--text-dark);">🎓 대학 졸업 후 다음 진로 선택</label>
+                <div class="grid cols-2" style="margin-bottom: 25px;">
+                    <div class="btn-card post-grad-btn" onclick="setPostGradPath('취업', this)">
+                        <h3>🏢 기업 / 기관 취업</h3>
+                        <p style="font-size: 12px; margin-top: 2px;">산업계 진출 및 전문적 실무진 도약</p>
+                    </div>
+                    <div class="btn-card post-grad-btn" onclick="setPostGradPath('대학원 진학', this)">
+                        <h3>🧪 대학원 진학 (R&D 학술연구)</h3>
+                        <p style="font-size: 12px; margin-top: 2px;">석사/박사 과정 연계를 통한 연구인 성장</p>
+                    </div>
+                </div>
+
+                <div id="postGradWorkInputArea" style="display: none; margin-bottom: 15px;">
+                    <label>🏅 대학 졸업 후 최종 취업 희망 기업 / 기관 (최종 목표)</label>
+                    <input type="text" id="targetUnivCompany" placeholder="예: 삼성전자, 포스코, 국책연구소, 교사 임용 등">
+                </div>
+
+                <div id="postGradStudyInputArea" style="display: none; margin-bottom: 15px;">
+                    <label>🔬 대학원 희망 연구 분야 및 목표 대학원</label>
+                    <input type="text" id="targetGradResearch" placeholder="예: 포항공대 신소재공학 석·박사 통합과정 (이차전지 소재 연구)">
+                </div>
+            </div>
+        </div>
+
+        <div id="jobDetail" style="display: none; margin-top: 20px;">
+            <div class="info-box">
+                <!-- 선택된 학교에 의해 동적으로 채워짐 -->
+            </div>
+            <div class="grid cols-3" id="jobGrid">
+                <!-- 선택된 학교에 의해 동적으로 채워짐 -->
+            </div>
+            <input type="text" id="targetCompany" placeholder="목표 기업/기관 입력 (예: 포스코, 에코프로비엠)" style="margin-top: 15px;">
+        </div>
+
+        <!-- [공무원 준비 상세 입력란] -->
+        <div id="govDetail" style="display: none; margin-top: 20px;">
+            <div class="info-box" style="background-color: #f0fdf4; border-left-color: var(--success); color: #166534;">
+                <b>🏛️ 공직 임용 준비 전략:</b> <br>
+                - 군 복무 또는 초기 사회 진입기 이후 본격적으로 국가직 및 지방직 공무원 임용 시험에 매진합니다.
+            </div>
+            <label style="font-weight: 700; margin-bottom: 8px; display: block; color: var(--text-dark);">희망하는 공무원 직군(직렬) 선택</label>
+            <div class="grid cols-4" id="govTrackGrid">
+                <div class="btn-card gov-track-btn" onclick="setGovTrack('일반행정직', this)"><h3>일반행정직</h3><p>기획, 민원, 행정 관리</p></div>
+                <div class="btn-card gov-track-btn" onclick="setGovTrack('기술직 (전기/토목/건축 등)', this)"><h3>기술직</h3><p>전공 분야별 시설/설비 관리</p></div>
+                <div class="btn-card gov-track-btn" onclick="setGovTrack('경찰 / 소방 / 군무원', this)"><h3>경찰/소방/안전</h3><p>치안, 화재 진압 및 국방 행정</p></div>
+                <div class="btn-card gov-track-btn" onclick="setGovTrack('직접 입력', this)"><h3>직접 입력 ✍️</h3><p>기타 세부 직렬 커스텀</p></div>
+            </div>
+            <div id="govTrackCustomContainer" style="display: none; margin-bottom: 15px;">
+                <input type="text" id="govTrackCustomInput" placeholder="직접 희망하는 직렬을 입력하세요 (예: 교육행정직, 관세직 등)" style="width: 100%;">
+            </div>
+
+            <label style="font-weight: 700; margin-bottom: 8px; display: block; color: var(--text-dark); margin-top: 15px;">희망 근무 기관 및 지역 선택</label>
+            <div class="grid cols-4" id="govRegionGrid">
+                <div class="btn-card gov-region-btn" onclick="setGovRegion('포항시 / 경상북도 지방직', this)"><h3>포항 / 경북</h3><p>고향 생활권 정착 공무원</p></div>
+                <div class="btn-card gov-region-btn" onclick="setGovRegion('서울시 / 수도권 지방직', this)"><h3>서울 / 수도권</h3><p>중앙 행정 거점 도시 근무</p></div>
+                <div class="btn-card gov-region-btn" onclick="setGovRegion('대한민국 정부 국가직 공무원', this)"><h3>정부 국가직</h3><p>세종정부청사 및 전국 부처 산하</p></div>
+                <div class="btn-card gov-region-btn" onclick="setGovRegion('직접 입력', this)"><h3>직접 입력 ✍️</h3><p>기타 근무 희망 기관</p></div>
+            </div>
+            <div id="govRegionCustomContainer" style="display: none; margin-bottom: 15px; margin-top: 10px;">
+                <input type="text" id="govRegionCustomInput" placeholder="희망 근무 기관 또는 지역을 직접 입력하세요 (예: 국세청,  등)" style="width: 100%;">
+            </div>
+        </div>
+
+        <!-- [자영업 / 창업 상세 입력란] -->
+        <div id="bizDetail" style="display: none; margin-top: 20px;">
+            <div class="info-box" style="background-color: #fffbeb; border-left-color: #f59e0b; color: #78350f;">
+                <b>🚀 자영업 / 창업 도전 정신:</b> <br>
+                - 기획력과 과감한 비즈니스 실행력을 바탕으로 나만의 브랜드를 구상하고 현장에 도전합니다.
+            </div>
+            <label style="font-weight: 700; margin-bottom: 8px; display: block; color: var(--text-dark);">도전하고 싶은 비즈니스 분야 선택</label>
+            <div class="grid cols-4" id="bizFieldGrid">
+                <div class="btn-card biz-field-btn" onclick="setBizField('외식 / F&B 산업 창업', this)"><h3>F&B / 푸드 테크</h3><p>트렌디 요식업 및 외식 프랜차이즈</p></div>
+                <div class="btn-card biz-field-btn" onclick="setBizField('IT / 기술 벤처', this)"><h3>IT 기술 벤처</h3><p>SaaS, 플랫폼 및 딥테크 혁신</p></div>
+                <div class="btn-card biz-field-btn" onclick="setBizField('미디어 크리에이터 및 MCN 사업', this)"><h3>크리에이터 사업</h3><p>콘텐츠 제작, 미디어 채널 확장</p></div>
+                <div class="btn-card biz-field-btn" onclick="setBizField('직접 입력', this)"><h3>직접 입력 ✍️</h3><p>기타 혁신 창업 분야</p></div>
+            </div>
+            <div id="bizFieldCustomContainer" style="display: none; margin-bottom: 15px;">
+                <input type="text" id="bizFieldCustomInput" placeholder="도전하고 싶은 사업 분야를 직접 입력하세요 (예: 친환경 패션몰, 무인 스터디카페 등)" style="width: 100%;">
+            </div>
+            
+            <div id="bizPlanContainer" style="margin-top: 15px;">
+                <label for="bizPlanInput">💡 꿈꾸는 나만의 브랜드명 또는 초기 비즈니스 계획</label>
+                <input type="text" id="bizPlanInput" placeholder="예: AI 기반 포항 스마트 물류 매칭 앱 개발, 친환경 포항 특산물 가공식품 유통 등">
+            </div>
+        </div>
+    </div>
+    <!-- 이전으로 돌아가는 버튼이 선택 전에도 항상 보일 수 있도록 nav-buttons를 상시 활성화하고 다음 단계 버튼만 가변 제어 -->
+    <div class="nav-buttons" id="nav3">
+        <button class="btn-prev nav-btn" onclick="prevStep(2, 25)">⬅ 이전</button>
+        <button class="btn-next nav-btn" id="btnNext3" onclick="validateStep3()" style="display: none;">다음 단계 ➔</button>
+    </div>
+
+    <!-- STEP 4: 군 복무 설계 -->
+    <div id="step4" class="step-panel">
+        <h2>🪖 사회초년생 시기: 국방의 의무 설계 (남학생)</h2>
+        <p class="desc" style="font-size: 18px; color: var(--text-light); margin-bottom: 25px;">국방의 의무를 자신의 건강 상태와 역량에 맞게 설계해 보세요.</p>
+        <div class="grid cols-3">
+            <div class="btn-card" onclick="setMil('육군/해병대 (18개월)', this)"><h3>육군/해병대</h3><p>18개월 | 빠른 사회 복귀</p></div>
+            <div class="btn-card" onclick="setMil('해군 (20개월)', this)"><h3>해군</h3><p>20개월 | 기술 특화 복무</p></div>
+            <div class="btn-card" onclick="setMil('공군 (21개월)', this)"><h3>공군</h3><p>21개월 | 개인 공부 시간 확보</p></div>
+            <div class="btn-card" onclick="setMil('사회복무요원 (21개월)', this)"><h3>사회복무(공익)</h3><p>21개월 | 공공기관 출퇴근</p></div>
+            <div class="btn-card" onclick="setMil('병역 면제', this)"><h3>병역 면제</h3><p>복무 의무 없음</p></div>
+        </div>
+        <div class="nav-buttons">
+            <button class="btn-prev nav-btn" onclick="prevStep(3, 25)">⬅ 이전</button>
+            <button class="btn-next nav-btn" onclick="validateStep4()">다음 단계 ➔</button>
+        </div>
+    </div>
+
+    <!-- STEP 4-2: 사회초년생의 커리어와 자립 설계 -->
+    <div id="step4_career" class="step-panel">
+        <h2>💼 사회초년생 시기: 커리어 안착 및 자립 기반 설계</h2>
+        <p class="desc" style="font-size: 18px; color: var(--text-light); margin-bottom: 25px;">본격적으로 사회에 발을 내딛는 청년기, 본인의 핵심 커리어 자산과 희망 지역, 연봉을 설계합니다.</p>
+        
+        <div class="form-group">
+            <label style="font-weight: 700; margin-bottom: 10px; display: block; color: var(--text-dark); font-size: 20px;">1. 커리어 안착을 위해 집중 개발할 핵심 역량 자산</label>
+            <div class="grid cols-4">
+                <div class="btn-card prep-btn" onclick="setPrep('전공 자격증 및 학술 전문성', this)">
+                    <i class="fa-solid fa-medal" style="font-size: 24px; color: var(--primary); margin-bottom: 5px;"></i>
+                    <h3>기사/국가전문 자격증</h3>
+                    <p style="font-size: 12px; margin-top: 4px;">전공 관련 전문 면허·자격 획득</p>
+                </div>
+                <div class="btn-card p-btn-card prep-btn" onclick="setCollegeType('포항 평준화 일반고 (남/여/공학)', this)" style="display:none;"></div> <!-- 더미 보존 -->
+                <div class="btn-card prep-btn" onclick="setPrep('실무 인턴십 및 프로젝트 경험', this)">
+                    <i class="fa-solid fa-laptop-code" style="font-size: 24px; color: var(--primary); margin-bottom: 5px;"></i>
+                    <h3>인턴 및 실무 프로젝트</h3>
+                    <p style="font-size: 12px; margin-top: 4px;">직무 연계 실제 업무 현장 경험</p>
+                </div>
+                <div class="btn-card prep-btn" onclick="setPrep('어학 능력 및 글로벌 비즈니스 역량', this)">
+                    <i class="fa-solid fa-language" style="font-size: 24px; color: var(--primary); margin-bottom: 5px;"></i>
+                    <h3>글로벌 어학 역량</h3>
+                    <p style="font-size: 12px; margin-top: 4px;">영어/제2외국어 및 비즈니스 회화</p>
+                </div>
+                <div class="btn-card prep-btn" onclick="setPrep('공무원 공채 필기 및 고시 학업', this)">
+                    <i class="fa-solid fa-book-open" style="font-size: 24px; color: var(--primary); margin-bottom: 5px;"></i>
+                    <h3>공채 필기 / 고시 준비</h3>
+                    <p style="font-size: 12px; margin-top: 4px;">NCS, 전공 필기 및 행정 시험 대비</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group" style="margin-top: 20px;">
+            <label style="font-weight: 700; margin-bottom: 10px; display: block; color: var(--text-dark); font-size: 20px;">2. 정착 및 활동을 꿈꾸는 주 희망 근무 지역</label>
+            <div class="grid cols-4">
+                <div class="btn-card region-btn" onclick="setWorkRegion('포항 및 대구·경북권', this)">
+                    <h3>📍 포항 / 대구·경북</h3>
+                    <p style="font-size: 12px; margin-top: 2px;">친숙하고 안정적인 고향 생활권</p>
+                </div>
+                <div class="btn-card region-btn" onclick="setWorkRegion('서울 및 수도권 생활권', this)">
+                    <h3>📍 서울 / 수도권</h3>
+                    <p style="font-size: 12px; margin-top: 2px;">트렌디하고 기회가 밀집된 특별시권</p>
+                </div>
+                <div class="btn-card region-btn" onclick="setWorkRegion('전국 주요 혁신도시 및 중부권', this)">
+                    <h3>📍 주요 혁신도시 / 대전</h3>
+                    <p style="font-size: 12px; margin-top: 2px;">연구 특구 및 국토 균형 발전 벨트</p>
+                </div>
+                <div class="btn-card region-btn" onclick="setWorkRegion('글로벌 해외 무대', this)">
+                    <h3>📍 해외 글로벌 영토</h3>
+                    <p style="font-size: 12px; margin-top: 2px;">경계를 넓히는 다국적 해외 지부</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group" style="margin-top: 20px;">
+            <label style="font-weight: 700; margin-bottom: 10px; display: block; color: var(--text-dark); font-size: 20px;">3. 사회 초년생 시기에 도달하고 싶은 희망 초봉 (시작 연봉)</label>
+            <div class="grid cols-4">
+                <div class="btn-card salary-btn" onclick="setSalary('초봉 3,000 ~ 4,000만원 대', this)">
+                    <h3>초봉 3,000~4,000만</h3>
+                    <p style="font-size: 12px; margin-top: 2px;">실속 있고 내실 있는 커리어 출발</p>
+                </div>
+                <div class="btn-card salary-btn" onclick="setSalary('초봉 4,000 ~ 5,000만원 대', this)">
+                    <h3>초봉 4,000~5,000만</h3>
+                    <p style="font-size: 12px; margin-top: 2px;">중견 및 주요 제조 대기업 수준</p>
+                </div>
+                <div class="btn-card salary-btn" onclick="setSalary('초봉 5,000 ~ 6,000만원 대', this)">
+                    <h3>초봉 5,000~6,000만</h3>
+                    <p style="font-size: 12px; margin-top: 2px;">포스코 기술직 및 우수 상위 대기업</p>
+                </div>
+                <div class="btn-card salary-btn" onclick="setSalary('초봉 6,000만원 이상 최상위권', this)">
+                    <h3>초봉 6,000만 이상</h3>
+                    <p style="font-size: 12px; margin-top: 2px;">메디컬 의료진, 첨단 IT 개발, 금융권</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="careerCustomInputArea" style="margin-top: 15px;">
+            <label for="careerTargetInput" style="font-weight: 700; margin-bottom: 8px; display: block; color: var(--text-dark);">🎯 진정한 사회인으로서 정착하고 싶은 기업·대학원·기관명</label>
+            <input type="text" id="careerTargetInput" placeholder="예: 포스코 기술연구소, 삼성전자 R&D, 카이스트 생명과학연구실, 보건복지부 행정사무 등">
+        </div>
+
+        <div class="nav-buttons">
+            <button class="btn-prev nav-btn" onclick="goBackFromStep4Career()">⬅ 이전</button>
+            <button class="btn-next nav-btn" onclick="validateStep4Career()">다음 단계 ➔</button>
+        </div>
+    </div>
+
+    <!-- STEP 4-3: 어엿한 사회인의 라이프스타일과 가족관 설계 -->
+    <div id="step4_life" class="step-panel">
+        <h2>🏡 어엿한 사회인 시기: 거주 형태 및 가족관 설계</h2>
+        <p class="desc" style="font-size: 18px; color: var(--text-light); margin-bottom: 25px;">자신만의 확실한 영역과 경제력을 갖춘 단계, 당신이 꿈꾸는 독립된 라이프스타일을 완성해 보세요.</p>
+
+        <div class="form-group">
+            <label style="font-weight: 700; margin-bottom: 10px; display: block; color: var(--text-dark); font-size: 20px;">1. 미래에 그리는 나의 가족관 설계</label>
+            <div class="grid cols-2">
+                <div class="btn-card marriage-btn" onclick="setMarriage('결혼', this)" style="padding: 24px;">
+                    <i class="fa-solid fa-ring" style="font-size: 32px; color: var(--primary); margin-bottom: 6px;"></i>
+                    <h3>결혼 💍</h3>
+                    <p style="font-size: 13px; color: var(--text-light); margin-top: 4px;">서로의 꿈을 응원하며 단단한 보금자리를 이룹니다.</p>
+                </div>
+                <div class="btn-card marriage-btn" onclick="setMarriage('비혼', this)" style="padding: 24px;">
+                    <i class="fa-solid fa-seedling" style="font-size: 32px; color: var(--primary); margin-bottom: 6px;"></i>
+                    <h3>비혼 🌟</h3>
+                    <p style="font-size: 13px; color: var(--text-light); margin-top: 4px;">독립적인 가치를 최우선으로, 나만의 성장에 몰입합니다.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 결혼 희망 나이 직접 입력창 -->
+        <div id="marriageAgeContainer" style="display: none; margin-bottom: 25px;">
+            <label for="marriageAgeInput" style="font-weight: 700; margin-bottom: 8px; display: block; color: var(--text-dark);">💍 희망하는 결혼 계획 나이 (직접 입력)</label>
+            <input type="text" id="marriageAgeInput" placeholder="예: 32세, 35세 무렵 등 자유롭게 입력" style="width: 100%;">
+        </div>
+
+        <div class="form-group" style="margin-top: 15px;">
+            <label style="font-weight: 700; margin-bottom: 10px; display: block; color: var(--text-dark); font-size: 20px;">2. 내가 마련하고자 하는 미래의 주 거주 형태</label>
+            <div class="grid cols-5">
+                <div class="btn-card home-btn" onclick="setHousing('원룸', this)">
+                    <i class="fa-solid fa-building-user" style="font-size: 24px; color: var(--primary); margin-bottom: 4px;"></i>
+                    <h3>원룸 / 오피스텔</h3>
+                </div>
+                <div class="btn-card home-btn" onclick="setHousing('아파트', this)">
+                    <i class="fa-solid fa-building" style="font-size: 24px; color: var(--primary); margin-bottom: 4px;"></i>
+                    <h3>아파트</h3>
+                </div>
+                <div class="btn-card home-btn" onclick="setHousing('단독주택', this)">
+                    <i class="fa-solid fa-house" style="font-size: 24px; color: var(--primary); margin-bottom: 4px;"></i>
+                    <h3>단독주택</h3>
+                </div>
+                <div class="btn-card home-btn" onclick="setHousing('빌라', this)">
+                    <i class="fa-solid fa-house-chimney" style="font-size: 24px; color: var(--primary); margin-bottom: 4px;"></i>
+                    <h3>빌라 / 다세대</h3>
+                </div>
+                <div class="btn-card home-btn" onclick="setHousing('직접 입력', this)">
+                    <i class="fa-solid fa-pen" style="font-size: 24px; color: var(--primary); margin-bottom: 4px;"></i>
+                    <h3>직접 입력 ✍️</h3>
+                </div>
+            </div>
+            <div id="homeCustomContainer" style="display: none; margin-top: 15px;">
+                <input type="text" id="homeCustomInput" placeholder="꿈꾸는 거주 형태를 직접 입력하세요 (예: 전원 주택, 타운하우스 등)" style="width: 100%;">
+            </div>
+        </div>
+
+        <!-- 💰 실시간 가상 재무 시뮬레이터 카드 ( marriage/housing 선택에 따라 비동기적 갱신 ) -->
+        <div id="financialSimulatorContainer" style="display: none; margin-top: 25px;"></div>
+
+        <div class="nav-buttons">
+            <button class="btn-prev nav-btn" onclick="goBackFromStep4Life()">⬅ 이전</button>
+            <button class="btn-next nav-btn" onclick="validateStep4Life()">다음 단계 ➔</button>
+        </div>
+    </div>
+
+    <!-- STEP 4-4: 핵심 인생 가치 선택 및 주관식 다짐 한마디 -->
+    <div id="step4_reflection" class="step-panel">
+        <h2>✨ 어엿한 사회인 시기: 내가 인생에서 가장 소중히 여기는 가치</h2>
+        <p class="desc" style="font-size: 18px; color: var(--text-light); margin-bottom: 25px;">미래의 어른이 되었을 때, 나의 삶을 지탱해 줄 가장 양보할 수 없는 핵심 가치들을 선택해 보세요. (여러 개 선택 가능)</p>
+        
+        <div class="grid cols-4" style="gap: 15px; margin-bottom: 30px;">
+            <div class="btn-card value-keyword-btn" onclick="toggleValueKeyword('부와 경제적 여유 💰', this)">
+                <i class="fa-solid fa-coins" style="font-size: 26px; color: var(--primary); margin-bottom: 4px;"></i>
+                <h3>부와 경제력 💰</h3>
+                <p style="font-size: 12px; margin-top: 2px;">든든한 자산과 재정적 안정</p>
+            </div>
+            <div class="btn-card value-keyword-btn" onclick="toggleValueKeyword('신체와 정신의 건강 ❤️', this)">
+                <i class="fa-solid fa-heart-pulse" style="font-size: 26px; color: var(--primary); margin-bottom: 4px;"></i>
+                <h3>몸과 마음의 건강 ❤️</h3>
+                <p style="font-size: 12px; margin-top: 2px;">질병 없는 에너지와 평온함</p>
+            </div>
+            <div class="btn-card value-keyword-btn" onclick="toggleValueKeyword('얽매이지 않는 자유 🕊️', this)">
+                <i class="fa-solid fa-dove" style="font-size: 26px; color: var(--primary); margin-bottom: 4px;"></i>
+                <h3>자유와 독립 🕊️</h3>
+                <p style="font-size: 12px; margin-top: 2px;">내 삶의 방식을 스스로 결정</p>
+            </div>
+            <div class="btn-card value-keyword-btn" onclick="toggleValueKeyword('일과 삶의 균형 ⚖️', this)">
+                <i class="fa-solid fa-scale-balanced" style="font-size: 26px; color: var(--primary); margin-bottom: 4px;"></i>
+                <h3>워라밸 ⚖️</h3>
+                <p style="font-size: 12px; margin-top: 2px;">직업과 개인 사생활의 조화</p>
+            </div>
+            <div class="btn-card value-keyword-btn" onclick="toggleValueKeyword('여유로운 개인 시간 ⏰', this)">
+                <i class="fa-solid fa-clock" style="font-size: 26px; color: var(--primary); margin-bottom: 4px;"></i>
+                <h3>여유 시간 ⏰</h3>
+                <p style="font-size: 12px; margin-top: 2px;">시간에 쫓기지 않는 여유로운 매일</p>
+            </div>
+            <div class="btn-card value-keyword-btn" onclick="toggleValueKeyword('다채로운 취미활동 🎨', this)">
+                <i class="fa-solid fa-palette" style="font-size: 26px; color: var(--primary); margin-bottom: 4px;"></i>
+                <h3>취미와 여가 🎨</h3>
+                <p style="font-size: 12px; margin-top: 2px;">예술, 스포츠 및 창조적 여가</p>
+            </div>
+            <div class="btn-card value-keyword-btn" onclick="toggleValueKeyword('더 나은 사회 발전 🌎', this)">
+                <i class="fa-solid fa-earth-asia" style="font-size: 26px; color: var(--primary); margin-bottom: 4px;"></i>
+                <h3>사회 발전 기여 🌎</h3>
+                <p style="font-size: 12px; margin-top: 2px;">더 정의롭고 나은 미래를 만듦</p>
+            </div>
+            <div class="btn-card value-keyword-btn" onclick="toggleValueKeyword('따뜻한 이웃 봉사 🤝', this)">
+                <i class="fa-solid fa-handshake-angle" style="font-size: 26px; color: var(--primary); margin-bottom: 4px;"></i>
+                <h3>나눔과 봉사 🤝</h3>
+                <p style="font-size: 12px; margin-top: 2px;">사회적 배려자와 공동체 돕기</p>
+            </div>
+            <div class="btn-card value-keyword-btn" onclick="toggleValueKeyword('화목한 가정의 평화 👨‍👩‍👧‍👦', this)">
+                <i class="fa-solid fa-house-chimney-user" style="font-size: 26px; color: var(--primary); margin-bottom: 4px;"></i>
+                <h3>따뜻한 가정 👨‍👩‍👧‍👦</h3>
+                <p style="font-size: 12px; margin-top: 2px;">가족 간의 깊은 신뢰와 화목</p>
+            </div>
+            <div class="btn-card value-keyword-btn" onclick="toggleValueKeyword('평온하고 안전한 일상 🛡️', this)">
+                <i class="fa-solid fa-shield-halved" style="font-size: 26px; color: var(--primary); margin-bottom: 4px;"></i>
+                <h3>안정성과 평온 🛡️</h3>
+                <p style="font-size: 12px; margin-top: 2px;">큰 변화와 위협 없는 평안한 삶</p>
+            </div>
+            <div class="btn-card value-keyword-btn" onclick="toggleValueKeyword('끊임없는 배움과 탐구 🧭', this)">
+                <i class="fa-solid fa-compass" style="font-size: 26px; color: var(--primary); margin-bottom: 4px;"></i>
+                <h3>지적 성장과 배움 🧭</h3>
+                <p style="font-size: 12px; margin-top: 2px;">스스로 끊임없이 성찰하고 발전</p>
+            </div>
+            <div class="btn-card value-keyword-btn" onclick="toggleValueKeyword('사회적 명예와 성공 🏆', this)">
+                <i class="fa-solid fa-trophy" style="font-size: 26px; color: var(--primary); margin-bottom: 4px;"></i>
+                <h3>도전과 성취 🏆</h3>
+                <p style="font-size: 12px; margin-top: 2px;">내 분야의 최고 전문가 달성</p>
+            </div>
+        </div>
+
+        <div class="form-group" style="margin-top: 25px;">
+            <label style="font-weight: 700; margin-bottom: 8px; display: block; color: var(--primary); font-size: 20px;">🤔 성찰 일기: 선택한 인생의 가치들을 품고, 앞으로 어엿한 사회인이 되어 어떻게 살아갈 것인지 적어보세요.</label>
+            <textarea id="lifeReflectionInput" rows="3" placeholder="예: '끊임없이 새로운 기술을 학습하며 포항 철강 산업에 긍정적인 파동을 일으키는 명장이 되고 싶다', '주체적 삶 속에서 가족과 공동체에 선한 가치를 나누는 따뜻한 삶을 지향하겠다' 등 마음 속 울림을 남겨보세요."></textarea>
+        </div>
+
+        <div class="nav-buttons">
+            <button class="btn-prev nav-btn" onclick="goBackFromStep4Reflection()">⬅ 이전</button>
+            <button class="btn-next nav-btn" onclick="validateStep4Reflection()">인생 로드맵 완성 ➔</button>
+        </div>
+    </div>
+
+    <!-- STEP 5: 최종 요약 & 타임라인 인쇄 및 AI 컨설턴트 피드백 -->
+    <div id="step5" class="step-panel">
+        <h1>✨ 인생 설계 로드맵 완성!</h1>
+        <div id="resSummary" style="text-align: center; font-weight: bold; margin-bottom: 20px; font-size: 20px; color: #1e293b;"></div>
+        
+        <div style="display: grid; grid-template-columns: 1fr; gap: 30px; margin-bottom: 30px;">
+            <!-- 타임라인 -->
+            <div class="timeline" id="timeline"></div>
+            
+            <!-- ✨ AI 진로 컨설턴트 섹션 -->
+            <div class="ai-feedback-box">
+                <h3><i class="fa-solid fa-wand-magic-sparkles"></i> ✨ AI 진로 컨설턴트의 1:1 맞춤 피드백</h3>
+                <div id="aiContainer">
+                    <p style="color: #6b21a8; font-weight: 500; font-size: 16px; margin-bottom: 15px;">설계하신 진로 로드맵을 AI 기반의 지능형 진로 컨설턴트가 면밀히 분석합니다.</p>
+                    <button class="nav-btn btn-next" id="btnAiAnalyze" onclick="getAiCareerFeedback()" style="background-color: #7c3aed; display: flex; align-items: center; gap: 8px;">
+                        <i class="fa-solid fa-brain"></i> ✨ AI 맞춤형 진로 피드백 받기
+                    </button>
+                </div>
+                <div id="aiLoading" style="display: none; text-align: center; padding: 20px 0;">
+                    <div class="spinner"></div>
+                    <p style="margin-top: 10px; color: #6b21a8; font-weight: 600; font-size: 16px;">Gemini AI가 귀하의 진로 포트폴리오를 분석하여 핵심 맞춤 처방을 고안하고 있습니다...</p>
+                </div>
+                <div id="aiResult" class="ai-content" style="display: none;"></div>
+            </div>
+        </div>
+
+        <div class="nav-buttons">
+            <button class="btn-prev nav-btn" onclick="goBackFromFinal()">⬅ 이전</button>
+            <button class="btn-next nav-btn" style="background: var(--success);" onclick="submitToGoogleSheet()">결과 제출하기 📤</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // 🌐 구글 스프레드시트 연동 설정 (Google Apps Script Web App URL)
+    const GOOGLE_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxNh6bx8BWAVvAICe6-d8XzLqI-b1EjtO4JcadPEBiasPO7bfK1gx8dEP9l8sXDx9Ka/exec";
+
+    // 각 고등학교의 명칭과 읍·면·동 실제 세부 주소 정보 매핑
+    const schoolData = {
+        'jasa': [
+            { name: '포항제철고등학교 (공학)', loc: '포항시 남구 지곡동' },
+            { name: '김천고등학교 (남)', loc: '김천시 삼락동' },
+            { name: '광양제철고등학교 (공학)', loc: '전남 광양시 금호동' },
+            { name: '상산고등학교 (공학)', loc: '전북 전주시 완산구 효자동' },
+            { name: '현대청운고등학교 (공학)', loc: '울산시 동구 서부동' },
+            { name: '하나고/민사고/용인외대부고 (공학)', loc: '서울 은평구 / 강원 횡성군 / 경기 용인시 등' }
+        ],
+        'general_pohang': [
+            { name: '대동고등학교 (남)', loc: '포항시 북구 우현동' },
+            { name: '동지고등학교 (남)', loc: '포항시 북구 용흥동' },
+            { name: '포항고등학교 (자공고2.0/남)', loc: '포항시 북구 학산동' },
+            { name: '포항영신고등학교 (남)', loc: '포항시 북구 우현동' },
+            { name: '포항중앙고등학교 (남)', loc: '포항시 북구 우현동' },
+            { name: '포항여자고등학교 (여)', loc: '포항시 북구 학산동' },
+            { name: '유성여자고등학교 (여)', loc: '포항시 북구 우현동' },
+            { name: '포항중앙여자고등학교 (여)', loc: '포항시 북구 우현동' },
+            { name: '동지여자고등학교 (여)', loc: '포항시 북구 용흥동' },
+            { name: '세화고등학교 (공학)', loc: '포항시 남구 동해면' },
+            { name: '두호고등학교 (공학)', loc: '포항시 북구 두호동' },
+            { name: '세명고등학교 (공학)', loc: '포항시 북구 우현동' },
+            { name: '포항이동고등학교 (공학)', loc: '포항시 남구 대잠동' },
+            { name: '포항장성고등학교 (공학)', loc: '포항시 북구 장성동' }
+        ],
+        'general_outer': [
+            { name: '영일고등학교 (공학)', loc: '포항시 남구 연일읍' },
+            { name: '오천고등학교 (공학)', loc: '포항시 남구 오천읍' },
+            { name: '포항동성고등학교 (공학)', loc: '포항시 남구 동해면' },
+            { name: '경주 경주고등학교 (남)', loc: '경주시 충효동' },
+            { name: '경주 문화고등학교 (남)', loc: '경주시 충효동' },
+            { name: '경주 수성고등학교 (공학)', loc: '경주시 안강읍' }
+        ],
+        'special': [
+            { name: '경북과학고등학교 (공학)', loc: '포항시 남구 지곡동' },
+            { name: '경산과학고등학교 (공학)', loc: '경산시 갑제동' },
+            { name: '경북외국어고등학교 (공학)', loc: '구미시 남통동' },
+            { name: '포항예술고등학교 (공학)', loc: '포항시 북구 흥해읍' }
+        ],
+        'meister': [
+            { name: '경주 한국반도체마이스터고 (공학)', loc: '경주시 서면' },
+            { name: '포항 한국해양마이스터고 (공학)', loc: '포항시 남구 구룡포읍' },
+            { name: '포항제철공업고등학교 (공학)', loc: '포항시 남구 지곡동' },
+            { name: '경북소프트웨어고등학교 (공학)', loc: '의성군 봉양면' },
+            { name: '한국원자력마이스터고 (공학)', loc: '울진군 평해읍' }
+        ],
+        'vocational': [
+            { name: '포항흥해공업고등학교 (공학)', loc: '포항시 북구 흥해읍' },
+            { name: '경주 신라공업고등학교 (남)', loc: '경주시 천북면' },
+            { name: '경북세무고등학교 (공학)', loc: '포항시 북구 기계면' },
+            { name: '포항보건고등학교 (공학)', loc: '포항시 북구 죽장면' }
+        ]
+    };
+
+    // 각 학제 유형에 따른 매핑 전공 계열 리스트 데이터베이스
+    const majorDataByCollegeType = {
+        '전문대 (2/3년제)': [
+            { name: '공학기술계열', desc: '기계, 전기, IT컴퓨터, 소방안전 등 생산 기술 중심' },
+            { name: '보건의료계열', desc: '임상병리, 물리치료, 치위생, 치기공, 작업치료 등' },
+            { name: '호텔관광/외식계열', desc: '호텔경영, 관광레저, 조리/제과제빵, 식음료 가공 등' },
+            { name: '디자인/뷰티계열', desc: '헤어, 피부미용, 네일아트, 패션코디, 시각디자인 등' },
+            { name: '유아교육/복지계열', desc: '보육교사 자격, 사회복지, 실버산업 등 휴먼 서비스' }
+        ],
+        '4년제 대학교': [
+            { name: '인문/사회과학대학', desc: '어문학, 역사, 철학, 심리, 언론, 경영, 경제, 법학 등' },
+            { name: '자연과학대학', desc: '수학, 물리학, 화학, 생명과학, 해양과학 등' },
+            { name: '공학대학', desc: '컴퓨터, 신소재, 기계, 전기전자, 화학공학, 인공지능 등' },
+            { name: '사범/교육대학', desc: '초등교육, 국어교육, 수학교육, Ext역량 강화 등 정교사 양성' },
+            { name: '행정/법과대학', desc: '행정학, 자치행정, 경찰행정, 소방행정, 법학 등' },
+            { name: '농림/수산과학대학', desc: '스마트농업, 응용생명, 수산생명의학, 해양생산 등' },
+            { name: '예체능대학', desc: '디자인, 회화, 음악, 체육학, 경호, 연극영화 등' }
+        ],
+        '6년제 대학교': [
+            { name: '의과대학 (의예/치의예)', desc: '인간 생명을 다루는 의사 및 치과의사 양성 과정' },
+            { name: '한의과/약학대학', desc: '전통 의학 치료를 이끄는 한의사 및 약리학 전문가 양성' },
+            { name: '수의과대학 (수의예)', desc: '동물 질병 예방 및 치료를 전담하는 수의사 과정' }
+        ]
+    };
+
+    // 특성화고 및 마이스터고 학생들을 위한 맞춤형 직무 및 정보 데이터베이스
+    const jobOptionsBySchool = {
+        '포항 한국해양마이스터고 (공학)': {
+            jobs: [
+                { name: '스마트 항해 / 선박 운항', desc: '자율운항 선박 통제, 해상 기상 분석 및 해운선사 전문 항해사' },
+                { name: '스마트 수산양식 테크니션', desc: 'IoT 시스템 연계 대규모 수처리 제어 및 스마트 양식 환경 제어' },
+                { name: '선박 기관 정비 및 해상 정비', desc: '선박 디젤/가스엔진 유지 정비 및 해양 설비 방재 컨트롤' }
+            ],
+            info: `<b>💡 한국해양마이스터고 진로 특전 가이드:</b> <br>
+                   - 군 복무 대체 승선근무예비역 제도 연계 가능 (3년 승선 시 군 복무 대체 이행)<br>
+                   - 스마트 자율운항/수산 스마트 테크 도입 가속화로 초임 해기사 연봉 약 4,500 ~ 5,500만 원 선`
+        },
+        '포항보건고등학교 (공학)': {
+            jobs: [
+                { name: '임상 보건 간호', desc: '간호조무사 자격 취득 후 원내 주사, 투약 보조 및 병동 환자 임상 케어' },
+                { name: '의료 원무 행정 및 코디네이터', desc: '원무 수납, 의무기록 관리, 환자 안내 관리 및 진료 일정 조정' },
+                { name: '의료 장비 및 소독 정비', desc: '기초 의료 진단 장치 기능 점검, 무균 소독 정비 및 보건 센터 관리' }
+            ],
+            info: `<b>💡 보건/의료 계열 취업 정보 예시:</b> <br>
+                   - 재학 중 간호조무사, 병원코디네이터 등 전문 보건 라이센스 취득 연계 지원<br>
+                   - 포항 성모병원, 세명기독병원 등 포항권 우수 의료기관 정규 보직 취업 협약 운영`
+        },
+        '경북간호고등학교 (공학)': {
+            jobs: [
+                { name: '임상 보건 간호', desc: '간호조무사 자격 취득 후 원내 주사, 투약 보조 및 병동 환자 임상 케어' },
+                { name: '의료 원무 행정 및 코디네이터', desc: '원무 수납, 의무기록 관리, 환자 안내 관리 및 진료 일정 조정' },
+                { name: '의료 장비 및 소독 정비', desc: '기초 의료 진단 장치 기능 점검, 무균 소독 정비 및 보건 센터 관리' }
+            ],
+            info: `<b>💡 보건/의료 계열 취업 정보 예시:</b> <br>
+                   - 재학 중 간호조무사, 병원코디네이터 등 전문 보건 라이센스 취득 연계 지원<br>
+                   - 포항 성모병원, 세명기독병원 등 포항권 우수 의료기관 정규 보직 취업 협약 운영`
+        },
+        '경주 한국반도체마이스터고 (공학)': {
+            jobs: [
+                { name: '반도체 공정 장비 보존정비', desc: '노광/식각 첨단 클린룸 생산 정밀 설비의 예방 정비 및 유지보수' },
+                { name: '반도체 라인 오퍼레이터', desc: '중앙 통제실 자동화 생산 라인 공정 실시간 관제 및 병목 흐름 제어' },
+                { name: '반도체 품질 검사 및 QA', desc: '나노 소자 웨이퍼 현미경 측정 불량 검출 및 출하 수율 분석 계측' }
+            ],
+            info: `<b>💡 반도체 분야 기술직 취업 정보 예시:</b> <br>
+                   - 삼성전자, SK하이닉스 및 글로벌 반도체 소부장 대기업 특별 채용 가산점 보유<br>
+                   - 고졸 마이스터 전형 채용 시 높은 수준의 기숙사 및 주택 자금 등 복리후생 탁월`
+        },
+        '경북소프트웨어고등학교 (공학)': {
+            jobs: [
+                { name: '풀스택 소프트웨어 개발', desc: '웹/모바일 하이브리드 앱 설계, 데이터베이스 코딩 및 클라우드 배포' },
+                { name: '스마트제어 임베디드 펌웨어 개발', desc: '하드웨어 PLC 기기 맵 제어 및 전자기판 마이크로컨트롤러 시스템 빌드' },
+                { name: '시스템 인프라 및 정보 보안', desc: '서버 백업 인프라 설계, 내부 망 네트워크 장애 관제 및 보안 통제' }
+            ],
+            info: `<b>💡 소프트웨어/IT 기술직 취업 정보 예시:</b> <br>
+                   - 수도권 및 영남권의 유망 중견 소프트웨어 기업, 인터넷 서비스 기업 취업 매칭<br>
+                   - 직무 포트폴리오(GitHub 등) 축적 시 업계 내 연봉 이직 상승세 최상위권 달성 가능`
+        },
+        '경북세무고등학교 (공학)': {
+            jobs: [
+                { name: 'ERP 전산 세무 회계', desc: '법인 재무제표 기장, 부가가치세 및 세법 공제 신고, 원가 행정 관리' },
+                { name: '기업 경영/인사 행정 사무', desc: '근로 계약 문서 전산화, 급여 정산 보조 및 사무 자동화 프로그램 운영' },
+                { name: '공급망 자재 유통 물류 관리', desc: '스마트 물류 입출고 실시간 재고 전산 등록 및 공급망 제어 수불 관리' }
+            ],
+            info: `<b>💡 세무/회계/사무 행정 취업 정보 예시:</b> <br>
+                   - 포스코홀딩스 및 유관 주요 전산 세무 사무직군 정기 공채 연계 우대<br>
+                   - 규칙적이고 정시 주간 근무 위주의 쾌적한 오피스 근무 형태를 희망할 시 최적`
+        },
+        'default': {
+            jobs: [
+                { name: '설비 정비', desc: '기계/전기 파트 수리 및 예방 보존 정비' },
+                { name: '공정 운전', desc: '제어실 시스템 조정 및 실시간 제품 생산 모니터링' },
+                { name: '안전 관리', desc: '현장 유해 위험 요인 제거 및 무재해 산업 안전 감독' }
+            ],
+            info: `<b>💡 포스코(POSCO) 생산기술직 실전 정보 예시:</b> <br>
+                   - 근무 형태: 4조 2교대 (주주휴휴야야휴휴 패턴으로 집중 근무와 높은 여가 보장)<br>
+                   - 급여 처우: 신입 사원 초임 초과근무 수당 포함 약 5,500 ~ 6,000만 원 선`
+        }
+    };
+
+    let user = { 
+        gender: '', hsType: '', hsName: '', hsLoc: '', path: '', 
+        collegeType: '', univ: '', major: '', univCompany: '', gradResearch: '', postGradPath: '',
+        job: '', targetComp: '', mil: '',
+        govTrack: '', govTrackCustom: '', govRegion: '', govRegionCustom: '',
+        bizField: '', bizFieldCustom: '', bizPlan: '',
+        prepActivity: '', workRegion: '', targetSalary: '', finalEmployer: '',
+        marriage: '', marriageAge: '', housing: '', housingCustom: '',
+        selectedValues: [], // 학생의 가치 키워드 다중선택 배열
+        lifeReflection: ''
+    };
+
+    function showAlert(msg) {
+        document.getElementById('alertMessage').innerText = msg;
+        document.getElementById('alertBg').style.display = 'block';
+        document.getElementById('customAlert').style.display = 'block';
+    }
+
+    function closeAlert() {
+        document.getElementById('alertBg').style.display = 'none';
+        document.getElementById('customAlert').style.display = 'none';
+    }
+
+    // 단계 제어 및 상단 나이 트랙 애니메이션 처리
+    function nextStep(n, pct) {
+        document.querySelectorAll('.step-panel').forEach(p => p.classList.remove('active'));
+        document.getElementById('step' + n).classList.add('active');
+        document.getElementById('trackFill').style.width = pct + '%';
+        document.getElementById('avatar').style.left = pct + '%';
+        if(n === 5) renderTimeline();
+    }
+
+    function prevStep(n, pct) { nextStep(n, pct); }
+
+    function nextStepWithPanelId(panelId, pct) {
+        document.querySelectorAll('.step-panel').forEach(p => p.classList.remove('active'));
+        document.getElementById(panelId).classList.add('active');
+        document.getElementById('trackFill').style.width = pct + '%';
+        document.getElementById('avatar').style.left = pct + '%';
+        if(panelId === 'step5') renderTimeline();
+    }
+
+    function setGender(g, el) {
+        user.gender = g;
+        document.querySelectorAll('#step1 .btn-card').forEach(c => c.classList.remove('selected'));
+        el.classList.add('selected');
+    }
+
+    function showSchoolList(type, el) {
+        user.hsType = type;
+        document.querySelectorAll('#step2 .btn-card').forEach(c => c.classList.remove('selected'));
+        el.classList.add('selected');
+        const grid = document.getElementById('schoolGrid');
+        grid.innerHTML = '';
+        document.getElementById('schoolDetailArea').style.display = 'block';
+        document.getElementById('hsCustomContainer').style.display = 'none';
+        document.getElementById('hsCustomInput').value = '';
+        
+        // 기존 학교 데이터 복제 후 마지막에 직접 입력 옵션 오브젝트 병합
+        const schools = [...schoolData[type], { name: '직접 입력 ✍️', loc: '원하는 학교 이름 작성' }];
+
+        schools.forEach(s => {
+            const btn = document.createElement('div');
+            btn.className = 'btn-card';
+            btn.innerHTML = `
+                <h3>${s.name}</h3>
+                <p style="font-size: 13px; color: var(--text-light); margin-top: 4px; display: flex; align-items: center; gap: 4px;">
+                    <i class="fa-solid fa-location-dot" style="color: var(--primary);"></i> ${s.loc}
+                </p>
+            `;
+            btn.onclick = () => {
+                Array.from(grid.children).forEach(c => c.classList.remove('selected'));
+                btn.classList.add('selected');
+                
+                if (s.name === '직접 입력 ✍️') {
+                    document.getElementById('hsCustomContainer').style.display = 'block';
+                    user.hsName = '';
+                    user.hsLoc = '직접 입력';
+                    updateJobChoices('default');
+                } else {
+                    document.getElementById('hsCustomContainer').style.display = 'none';
+                    user.hsName = s.name;
+                    user.hsLoc = s.loc;
+                    updateJobChoices(s.name);
+                }
+            };
+            grid.appendChild(btn);
+        });
+    }
+
+    function setGED(el) {
+        user.hsType = 'GED'; user.hsName = '고등학교 졸업학력 검정고시 합격'; user.hsLoc = '전지역';
+        document.querySelectorAll('#step2 .btn-card').forEach(c => c.classList.remove('selected'));
+        el.classList.add('selected');
+        document.getElementById('schoolDetailArea').style.display = 'none';
+        document.getElementById('hsCustomContainer').style.display = 'none';
+        document.getElementById('hsCustomInput').value = '';
+        updateJobChoices('default');
+    }
+
+    function cancelSchoolSelection() {
+        user.hsType = '';
+        user.hsName = '';
+        user.hsLoc = '';
+        document.querySelectorAll('#step2 .btn-card').forEach(c => c.classList.remove('selected'));
+        document.getElementById('schoolDetailArea').style.display = 'none';
+        document.getElementById('hsCustomContainer').style.display = 'none';
+        document.getElementById('hsCustomInput').value = '';
+    }
+
+    function setPath(p, el) {
+        user.path = p;
+        document.querySelectorAll('.path-btn').forEach(c => c.classList.remove('selected'));
+        el.classList.add('selected');
+        document.getElementById('collegeDetail').style.display = p === 'college' ? 'block' : 'none';
+        document.getElementById('jobDetail').style.display = p === 'job' ? 'block' : 'none';
+        document.getElementById('govDetail').style.display = p === 'gov' ? 'block' : 'none';
+        document.getElementById('bizDetail').style.display = p === 'biz' ? 'block' : 'none';
+        document.getElementById('btnNext3').style.display = 'block'; 
+    }
+
+    // 대학 학제 타입 선택 및 전공 계열 동적 빌드
+    function setCollegeType(type, el) {
+        if (type.includes("포항 평준화")) return;
+
+        user.collegeType = type;
+        document.querySelectorAll('.college-type-btn').forEach(c => c.classList.remove('selected'));
+        el.classList.add('selected');
+
+        user.major = '';
+        
+        const majorArea = document.getElementById('majorSelectionArea');
+        const majorGrid = document.getElementById('majorGrid');
+        const univInputArea = document.getElementById('univInputArea');
+        
+        majorArea.style.display = 'block';
+        majorGrid.innerHTML = '';
+        univInputArea.style.display = 'none';
+
+        const majors = majorDataByCollegeType[type];
+        
+        majors.forEach(m => {
+            const card = document.createElement('div');
+            card.className = 'btn-card college-major-btn';
+            card.innerHTML = `
+                <h3>${m.name}</h3>
+                <p style="font-size: 13px; margin-top: 2px;">${m.desc}</p>
+            `;
+            card.onclick = () => {
+                user.major = m.name;
+                Array.from(majorGrid.children).forEach(c => c.classList.remove('selected'));
+                card.classList.add('selected');
+                univInputArea.style.display = 'block';
+            };
+            majorGrid.appendChild(card);
+        });
+    }
+
+    // 대학교 졸업 후 세부 진로 (취업 vs 대학원) 동적 UI 토글
+    function setPostGradPath(path, el) {
+        user.postGradPath = path;
+        document.querySelectorAll('.post-grad-btn').forEach(c => c.classList.remove('selected'));
+        el.classList.add('selected');
+
+        if (path === '취업') {
+            document.getElementById('postGradWorkInputArea').style.display = 'block';
+            document.getElementById('postGradStudyInputArea').style.display = 'none';
+        } else {
+            document.getElementById('postGradWorkInputArea').style.display = 'none';
+            document.getElementById('postGradStudyInputArea').style.display = 'block';
+        }
+    }
+
+    // 선택된 상세 고등학교에 맞춤형 취업 정보 및 직무 카드 동적 할당
+    function updateJobChoices(schoolName) {
+        let config = jobOptionsBySchool[schoolName];
+        if (!config) {
+            config = jobOptionsBySchool['default'];
+        }
+        
+        const infoBox = document.querySelector('#jobDetail .info-box');
+        if (infoBox) {
+            infoBox.innerHTML = config.info;
+        }
+
+        const jobGrid = document.getElementById('jobGrid');
+        if (jobGrid) {
+            jobGrid.innerHTML = '';
+            config.jobs.forEach(job => {
+                const card = document.createElement('div');
+                card.className = 'btn-card college-job-btn';
+                card.innerHTML = `
+                    <h3>🔧 ${job.name}</h3>
+                    <p style="font-size: 13px; margin-top: 4px;">${job.desc}</p>
+                `;
+                card.onclick = () => {
+                    user.job = job.name;
+                    Array.from(jobGrid.children).forEach(c => c.classList.remove('selected'));
+                    card.classList.add('selected');
+                };
+                jobGrid.appendChild(card);
+            });
+        }
+    }
+
+    // 공무원 준비 직군(직렬) 선택 핸들러
+    function setGovTrack(track, el) {
+        user.govTrack = track;
+        document.querySelectorAll('.gov-track-btn').forEach(c => c.classList.remove('selected'));
+        el.classList.add('selected');
+
+        if (track === '직접 입력') {
+            document.getElementById('govTrackCustomContainer').style.display = 'block';
+        } else {
+            document.getElementById('govTrackCustomContainer').style.display = 'none';
+            document.getElementById('govTrackCustomInput').value = '';
+        }
+    }
+
+    // 공무원 근무 희망 지역 선택 핸들러
+    function setGovRegion(region, el) {
+        user.govRegion = region;
+        document.querySelectorAll('.gov-region-btn').forEach(c => c.classList.remove('selected'));
+        el.classList.add('selected');
+
+        if (region === '직접 입력') {
+            document.getElementById('govRegionCustomContainer').style.display = 'block';
+        } else {
+            document.getElementById('govRegionCustomContainer').style.display = 'none';
+            document.getElementById('govRegionCustomInput').value = '';
+        }
+    }
+
+    // 자영업 / 창업 분야 선택 핸들러
+    function setBizField(field, el) {
+        user.bizField = field;
+        document.querySelectorAll('.biz-field-btn').forEach(c => c.classList.remove('selected'));
+        el.classList.add('selected');
+
+        if (field === '직접 입력') {
+            document.getElementById('bizFieldCustomContainer').style.display = 'block';
+        } else {
+            document.getElementById('bizFieldCustomContainer').style.display = 'none';
+            document.getElementById('bizFieldCustomInput').value = '';
+        }
+    }
+
+    function setMajor(m, el) {
+        user.major = m;
+        document.querySelectorAll('.college-major-btn').forEach(c => c.classList.remove('selected'));
+        el.classList.add('selected');
+    }
+
+    function setJob(j, el) {
+        user.job = j;
+        document.querySelectorAll('.college-job-btn').forEach(c => c.classList.remove('selected'));
+        el.classList.add('selected');
+    }
+
+    function setMil(m, el) {
+        user.mil = m;
+        document.querySelectorAll('#step4 .btn-card').forEach(c => c.classList.remove('selected'));
+        el.classList.add('selected');
+    }
+
+    // 취업 핵심 역량자산 자원 선택 핸들러
+    function setPrep(p, el) {
+        user.prepActivity = p;
+        document.querySelectorAll('.prep-btn').forEach(c => c.classList.remove('selected'));
+        el.classList.add('selected');
+    }
+
+    // 희망 정착 지역 선택 핸들러
+    function setWorkRegion(r, el) {
+        user.workRegion = r;
+        document.querySelectorAll('.region-btn').forEach(c => c.classList.remove('selected'));
+        el.classList.add('selected');
+    }
+
+    // 희망 연봉 구간 선택 핸들러
+    function setSalary(s, el) {
+        user.targetSalary = s;
+        document.querySelectorAll('.salary-btn').forEach(c => c.classList.remove('selected'));
+        el.classList.add('selected');
+    }
+
+    // 🏡 가족관(결혼/비혼) 선택 핸들러
+    function setMarriage(choice, el) {
+        user.marriage = choice;
+        document.querySelectorAll('.marriage-btn').forEach(c => c.classList.remove('selected'));
+        el.classList.add('selected');
+
+        if (choice === '결혼') {
+            document.getElementById('marriageAgeContainer').style.display = 'block';
+        } else {
+            document.getElementById('marriageAgeContainer').style.display = 'none';
+            document.getElementById('marriageAgeInput').value = '';
+            user.marriageAge = '';
+        }
+        updateFinancialSimulator();
+    }
+
+    // 🏡 희망 거주 형태 선택 핸들러
+    function setHousing(choice, el) {
+        user.housing = choice;
+        document.querySelectorAll('.home-btn').forEach(c => c.classList.remove('selected'));
+        el.classList.add('selected');
+
+        if (choice === '직접 입력') {
+            document.getElementById('homeCustomContainer').style.display = 'block';
+        } else {
+            document.getElementById('homeCustomContainer').style.display = 'none';
+            document.getElementById('homeCustomInput').value = '';
+            user.housingCustom = '';
+        }
+        updateFinancialSimulator();
+    }
+
+    // 🏡 가치관 키워드 다중선택 토글 함수
+    function toggleValueKeyword(valueName, el) {
+        const index = user.selectedValues.indexOf(valueName);
+        if (index > -1) {
+            user.selectedValues.splice(index, 1);
+            el.classList.remove('selected');
+        } else {
+            user.selectedValues.push(valueName);
+            el.classList.add('selected');
+        }
+    }
+
+    // 💰 실시간 가상 재무 시뮬레이터 엔진 구현
+    function updateFinancialSimulator() {
+        let salaryVal = user.targetSalary || '초봉 3,000 ~ 4,000만원 대';
+        let annualGross = 35000000;
+        let monthlyNet = 254; 
+
+        if (salaryVal.includes('4,000 ~ 5,000')) {
+            annualGross = 45000000;
+            monthlyNet = 321;
+        } else if (salaryVal.includes('5,000 ~ 6,000')) {
+            annualGross = 55000000;
+            monthlyNet = 385;
+        } else if (salaryVal.includes('6,000만원 이상')) {
+            annualGross = 75000000;
+            monthlyNet = 505;
+        }
+
+        let expenseLiving = 70; 
+        let expenseTransport = 30; 
+        let expenseTelecom = 8; 
+        let expenseInsurance = 12; 
+        let expenseUtilities = 20; 
+        let totalExpenses = expenseLiving + expenseTransport + expenseTelecom + expenseInsurance + expenseUtilities;
+
+        let monthlySavings = monthlyNet - totalExpenses;
+        if (monthlySavings < 20) monthlySavings = 20;
+
+        let marriageCost = 0;
+        if (user.marriage === '결혼') {
+            marriageCost = 5000; 
+        }
+
+        let housingBase = 18000; 
+        let houseType = user.housing || '빌라';
+        if (houseType === '원룸') housingBase = 8000;
+        else if (houseType === '아파트') housingBase = 32000;
+        else if (houseType === '단독주택') housingBase = 40000;
+        else if (houseType === '직접 입력') housingBase = 20000;
+
+        let regCoef = 1.0;
+        let region = user.workRegion || '포항 및 대구·경북권';
+        if (region.includes('서울')) regCoef = 2.5;
+        else if (region.includes('혁신도시')) regCoef = 1.3;
+        else if (region.includes('해외')) regCoef = 2.0;
+
+        let housingPrice = Math.round(housingBase * regCoef);
+        let totalNeeded = marriageCost + housingPrice;
+
+        let months100 = Math.ceil((totalNeeded * 10000) / (monthlySavings * 10000)); 
+        let monthsSeed = Math.ceil(((totalNeeded * 0.4) * 10000) / (monthlySavings * 10000)); 
+
+        let years100 = Math.floor(months100 / 12);
+        let remMonths100 = months100 % 12;
+        let yearsSeed = Math.floor(monthsSeed / 12);
+        let remMonthsSeed = monthsSeed % 12;
+
+        const html = `
+            <div style="background: #f8fafc; border: 2px solid #e2e8f0; padding: 25px; border-radius: 16px; margin-bottom: 25px; animation: fadeIn 0.3s ease;">
+                <h3 style="color: var(--primary); font-size: 20px; margin-bottom: 15px; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-scale-balanced"></i> 💰 어엿한 사회인의 실전 월 예산 & 주택 자금 시뮬레이션
+                </h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    
+                    <!-- 실수령 및 고정지출 명세서 -->
+                    <div style="background: white; padding: 18px; border-radius: 12px; border: 1px solid #e2e8f0;">
+                        <h4 style="font-size: 16px; color: var(--text-dark); margin-bottom: 12px; border-bottom: 1px solid #f1f5f9; padding-bottom: 6px;">📊 월 실수령액 및 고정지출 명세</h4>
+                        <p style="font-size: 15px; margin-bottom: 6px;">💼 <b>나의 설계 연봉:</b> ${salaryVal}</p>
+                        <p style="font-size: 15px; margin-bottom: 8px; color: #10b981; font-weight: 700;">💰 <b>월 실수령액:</b> 약 <b>${monthlyNet}만 원</b> (소득세 및 4대보험 공제 완료)</p>
+                        
+                        <div style="margin-top: 10px; padding-top: 10px; border-top: 1px dashed #e2e8f0; font-size: 14px; color: var(--text-light);">
+                            <p style="margin-bottom: 6px; font-weight: bold; color: var(--text-dark);">🛑 숨만 쉬어도 고정 출금되는 지출내역 (평균):</p>
+                            <p style="display: flex; justify-content: space-between; margin-bottom: 3px;"><span>• 식비 및 생활 소비</span> <span>-70만 원</span></p>
+                            <p style="display: flex; justify-content: space-between; margin-bottom: 3px;"><span>• 자차 주유비 / 대중교통</span> <span>-30만 원</span></p>
+                            <p style="display: flex; justify-content: space-between; margin-bottom: 3px;"><span>• 스마트폰 요금 / 통신비</span> <span>-8만 원</span></p>
+                            <p style="display: flex; justify-content: space-between; margin-bottom: 3px;"><span>• 건강 / 실손 의료보험</span> <span>-12만 원</span></p>
+                            <p style="display: flex; justify-content: flex-end; margin-bottom: 3px;">공과금/방세/기타 예산: -20만 원</p>
+                            <p style="margin-top: 8px; font-weight: bold; color: #ef4444; text-align: right;">총 고정 지출액: -${totalExpenses}만 원</p>
+                        </div>
+                        <p style="font-size: 15px; margin-top: 12px; font-weight: bold; color: var(--primary); border-top: 1px solid #f1f5f9; padding-top: 10px; display: flex; justify-content: space-between;">
+                            <span>👉 매월 저축 가능한 자금:</span> <span>${monthlySavings}만 원</span>
+                        </p>
+                    </div>
+
+                    <!-- 목표 자금 및 저축 예측 시뮬레이터 -->
+                    <div style="background: white; padding: 15px; border-radius: 12px; border: 1px solid #e2e8f0;">
+                        <h4 style="font-size: 16px; color: var(--text-dark); margin-bottom: 10px; border-bottom: 1px solid #f1f5f9; padding-bottom: 5px;">🏡 주택 마련 및 자립 설계서</h4>
+                        <p style="font-size: 15px; margin-bottom: 6px;">📍 <b>근무 예정 지역:</b> ${user.workRegion || '미선택'}</p>
+                        <p style="font-size: 15px; margin-bottom: 6px;">🏠 <b>희망 거주지 (${houseType}):</b> 예상 시세 약 <b style="color: #4338ca;">${formatMoney(housingPrice)}</b></p>
+                        <p style="font-size: 15px; margin-bottom: 12px;">💍 <b>결혼 형태 비용:</b> ${user.marriage === '결혼' ? '결혼 준비 비용 약 5,000만 원 (개인 분담)' : '비혼 선택 (0원)'}</p>
+                        
+                        <div style="padding: 12px; background: #eef2ff; border-radius: 8px; border-left: 4px solid var(--primary); font-size: 14px;">
+                            <p style="font-weight: bold; color: var(--primary); margin-bottom: 6px;">📅 내 힘으로 독립 가구 설계 완료 시간표:</p>
+                            <p style="margin-bottom: 6px;">• <b>정부 우대 대출 활용 시 (40% 종잣돈 타겟):</b><br>
+                               <span style="font-size: 16px; font-weight: bold; color: #4338ca;">약 ${yearsSeed > 0 ? yearsSeed + '년 ' : ''}${remMonthsSeed}개월</span> 전력 저축 필요
+                            </p>
+                            <p>• <b>대출 없이 100% 현금 자력 구매 시:</b><br>
+                               <span style="font-size: 15px; font-weight: bold; color: var(--text-dark);">약 ${years100 > 0 ? years100 + '년 ' : ''}${remMonths100}개월</span> 저축 필요
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <p style="font-size: 13px; color: var(--text-light); text-align: center; font-style: italic; margin-top: 10px;">
+                    * 본 예산안은 중학교 시기에 인생 전체 흐름을 그려보는 가상 시뮬레이션입니다. 실제 어른이 되면 청약, 맞벌이 부부 저축, 정부 저금리 청년 주택 대출을 통해 기간을 압도적으로 줄일 수 있습니다.
+                </p>
+            </div>
+        `;
+
+        let simContainer = document.getElementById('financialSimulatorContainer');
+        if (simContainer) {
+            simContainer.innerHTML = html;
+            simContainer.style.display = 'block';
+        }
+    }
+
+    function formatMoney(amountInTenThousand) {
+        if (amountInTenThousand >= 10000) {
+            let eok = Math.floor(amountInTenThousand / 10000);
+            let man = amountInTenThousand % 10000;
+            return eok + '억' + (man > 0 ? ' ' + man + '만 원' : ' 원');
+        }
+        return amountInTenThousand + '만 원';
+    }
+
+    function validateStep1() {
+        const cls = document.getElementById('classNum').value;
+        const num = document.getElementById('stuNum').value;
+        const name = document.getElementById('stuName').value;
+        if(!cls || !num || !name) { showAlert('반, 번호, 이름을 모두 입력해 주세요.'); return; }
+        if(!user.gender) { showAlert('성별을 선택해 주세요.'); return; }
+        nextStep(2, 25);
+    }
+
+    // 어른이 된 나의 자립 설계 유효성 검사 및 다음 단계 이동
+    function validateStep4Career() {
+        if(!user.prepActivity) { showAlert('가장 먼저 개발할 핵심 역량 자산을 선택해 주세요.'); return; }
+        if(!workRegionSelected()) { showAlert('앞으로 정착하고 싶은 근무 희망 지역을 선택해 주세요.'); return; }
+        if(!targetSalarySelected()) { showAlert('달성하고 싶은 시작 희망 초봉 수준을 선택해 주세요.'); return; }
+        
+        user.finalEmployer = document.getElementById('careerTargetInput').value.trim();
+        if(!user.finalEmployer) { showAlert('진정한 사회인으로서 도달하고 싶은 최종 목표를 기입해 주세요.'); return; }
+
+        // 최종 타임라인 전 3단계: step4_life로 이동하여 인생설계 진행 및 시뮬레이터 갱신
+        updateFinancialSimulator();
+        nextStepWithPanelId('step4_life', 90);
+    }
+
+    // 🏡 어른이 된 나의 인생 설계 유효성 검증 및 step5로 이동
+    function validateStep4Life() {
+        if(!user.marriage) { showAlert('미래에 그리는 가족관(결혼/비혼)을 선택해 주세요.'); return; }
+        if(user.marriage === '결혼') {
+            const mAge = document.getElementById('marriageAgeInput').value.trim();
+            if(!mAge) { showAlert('희망하는 결혼 계획 나이를 입력해 주세요.'); return; }
+            user.marriageAge = mAge;
+        } else {
+            user.marriageAge = '';
+        }
+
+        if(!user.housing) { showAlert('미래의 주 거주 형태를 선택해 주세요.'); return; }
+        if(user.housing === '직접 입력') {
+            const customHome = document.getElementById('homeCustomInput').value.trim();
+            if(!customHome) { showAlert('거주 형태를 직접 입력해 주세요.'); return; }
+            user.housingCustom = customHome;
+        } else {
+            user.housingCustom = '';
+        }
+
+        // 3단계의 마지막 분기점인 가치 성찰 단계(step4_reflection)로 순차 진입 (Pct 95)
+        nextStepWithPanelId('step4_reflection', 95);
+    }
+
+    // ✨ 신설: 가치관 성찰 단계 유효성 검증 및 최종 리포트(step5) 활성화
+    function validateStep4Reflection() {
+        if (user.selectedValues.length === 0) {
+            showAlert('나의 소중한 인생 가치 키워드를 최소 1개 이상 골라주세요.');
+            return;
+        }
+        
+        user.lifeReflection = document.getElementById('lifeReflectionInput').value.trim();
+        if(!user.lifeReflection) {
+            showAlert('핵심 가치들을 품고 어떻게 살아갈지 다짐 한마디를 꼭 적어주세요.');
+            return;
+        }
+
+        nextStepWithPanelId('step5', 100);
+    }
+
+    function validateStep2() {
+        if(!user.hsType) { showAlert('지망 고등학교를 선택해 주세요.'); return; }
+        
+        if(user.hsType !== 'GED') {
+            const customVal = document.getElementById('hsCustomInput').value.trim();
+            // 직접 입력을 선택했거나 hsName이 비어있는 경우
+            if(!user.hsName) {
+                if(!customVal) {
+                    showAlert('고등학교 이름을 직접 입력하거나 지망할 학교를 선택해 주세요.');
+                    return;
+                }
+                user.hsName = customVal;
+                user.hsLoc = '직접 입력';
+            }
+        }
+        nextStep(3, 50);
+    }
+
+    function validateStep3() {
+        if(!user.path) { showAlert('사회인 준비기 진로 방향을 선택해 주세요.'); return; }
+        if (user.path === 'college') {
+            user.univ = document.getElementById('univName').value.trim();
+            user.majorDetail = document.getElementById('majorName').value.trim();
+            if(!user.collegeType) { showAlert('대학 학제 유형(전문대/4년제/6년제)을 선택해 주세요.'); return; }
+            if(!user.major) { showAlert('희망 전공 계열을 선택해 주세요.'); return; }
+            if(!user.univ || !user.majorDetail) { showAlert('대학명과 상세 학과명을 모두 기입해 주세요.'); return; }
+            if(!user.postGradPath) { showAlert('대학 졸업 후 세부 진로(취업 vs 대학원)를 선택해 주세요.'); return; }
+            
+            if (user.postGradPath === '취업') {
+                user.univCompany = document.getElementById('targetUnivCompany').value.trim();
+                user.gradResearch = '';
+                if(!user.univCompany) { showAlert('최종 취업 희망 기업/기관명을 입력해 주세요.'); return; }
+            } else {
+                user.gradResearch = document.getElementById('targetGradResearch').value.trim();
+                user.univCompany = '';
+                if(!user.gradResearch) { showAlert('대학원 희망 연구 분야 및 목표 대학원을 입력해 주세요.'); return; }
+            }
+        } else if (user.path === 'job') {
+            user.targetComp = document.getElementById('targetCompany').value.trim();
+            if(!user.job || !user.targetComp) { showAlert('취업 희망 직무와 기업명을 기입해 주세요.'); return; }
+        } else if (user.path === 'gov') {
+            if(!user.govTrack) { showAlert('희망하는 공무원 직군을 선택해 주세요.'); return; }
+            if (user.govTrack === '직접 입력') {
+                user.govTrackCustom = document.getElementById('govTrackCustomInput').value.trim();
+                if(!user.govTrackCustom) { showAlert('공무원 직렬명을 직접 입력해 주세요.'); return; }
+            } else {
+                user.govTrackCustom = '';
+            }
+
+            if(!user.govRegion) { showAlert('희망 근무 기관 및 지역을 선택해 주세요.'); return; }
+            if (user.govRegion === '직접 입력') {
+                user.govRegionCustom = document.getElementById('govRegionCustomInput').value.trim();
+                if(!user.govRegionCustom) { showAlert('근무 희망 기관 및 지역명을 직접 입력해 주세요.'); return; }
+            } else {
+                user.govRegionCustom = '';
+            }
+        } else if (user.path === 'biz') {
+            if(!user.bizField) { showAlert('도전하고 싶은 비즈니스 분야를 선택해 주세요.'); return; }
+            if (user.bizField === '직접 입력') {
+                user.bizFieldCustom = document.getElementById('bizFieldCustomInput').value.trim();
+                if(!user.bizFieldCustom) { showAlert('창업 분야를 직접 입력해 주세요.'); return; }
+            } else {
+                user.bizFieldCustom = '';
+            }
+            
+            user.bizPlan = document.getElementById('bizPlanInput').value.trim();
+        }
+        
+        if(user.gender === 'female') {
+            user.mil = '해당 없음 (여학생)';
+            // 군대 스킵 후 어른이 된 나의 커리어와 자립 설계 화면으로 즉시 이동
+            nextStepWithPanelId('step4_career', 75);
+        } else {
+            nextStep(4, 60);
+        }
+    }
+
+    function validateStep4() {
+        if(!user.mil) { showAlert('군 복무 계획을 선택해 주세요.'); return; }
+        // 어른이 된 나의 커리어와 자립 설계 화면으로 이동
+        nextStepWithPanelId('step4_career', 75);
+    }
+
+    function workRegionSelected() {
+        return !!user.workRegion;
+    }
+
+    function targetSalarySelected() {
+        return !!user.targetSalary;
+    }
+
+    // 어른이 된 나의 자립 설계 단계에서 뒤로 가기 제어
+    function goBackFromStep4Career() {
+        if(user.gender === 'female') {
+            // 여학생은 군대 페이지가 없으므로 바로 Step 3로 복귀
+            prevStep(3, 50);
+        } else {
+            prevStep(4, 60);
+        }
+    }
+
+    // 어른이 된 나의 라이프스타일 설계 단계에서 뒤로 가기 제어
+    function goBackFromStep4Life() {
+        nextStepWithPanelId('step4_career', 75);
+    }
+
+    // 신설: 가치관 성찰 단계에서 뒤로 가기 제어
+    function goBackFromStep4Reflection() {
+        nextStepWithPanelId('step4_life', 90);
+    }
+
+    // 최종 결과 화면에서 뒤로 가기 제어
+    function goBackFromFinal() {
+        nextStepWithPanelId('step4_reflection', 95);
+    }
+
+    // 🏡 STEP 4-4: 인생 요약의 라이프스타일 변수 및 황혼기 주택, 가치관 데이터 렌더링 포함
+    function renderTimeline() {
+        const name = document.getElementById('stuName').value || '학생';
+        const cls = document.getElementById('classNum').value;
+        const num = document.getElementById('stuNum').value;
+        document.getElementById('resSummary').innerText = `제철중 3학년 ${cls}반 ${num}번 ${name} 학생의 커리어 설계도`;
+
+        let typeLabel = '';
+        if(user.hsType === 'jasa') typeLabel = '자사고';
+        else if(user.hsType === 'general_pohang') typeLabel = '평준화 일반고';
+        else if(user.hsType === 'general_outer') typeLabel = '비평준화 일반고';
+        else if(user.hsType === 'special') typeLabel = '특목고';
+        else if(user.hsType === 'meister') typeLabel = '마이스터고';
+        else if(user.hsType === 'vocational') typeLabel = '특성화고';
+        else typeLabel = '검정고시';
+
+        let pathHTML = '';
+        if(user.path === 'college') {
+            let postGradHTML = '';
+            if (user.postGradPath === '취업') {
+                postGradHTML = `<p>🎓 졸업 후 진로: <strong>취업 (${user.univCompany})</strong></p>`;
+            } else {
+                postGradHTML = `<p>🔬 졸업 후 진로: <strong>대학원 진학 (${user.gradResearch})</strong></p>`;
+            }
+            pathHTML = `<h4>🎓 대학교 진학 [${user.collegeType}]</h4>
+                        <p>목표 대학/학과: <strong>${user.univ} (${user.major} - ${user.majorDetail})</strong></p>
+                        ${postGradHTML}`;
+        } else if(user.path === 'job') {
+            pathHTML = `<h4>🛠/🏭 사회 기술직 취업</h4>
+                        <p>수행 직무: <strong>${user.job}</strong> / 목표 기업: <strong>${user.targetComp}</strong></p>`;
+        } else if(user.path === 'gov') {
+            const finalGovTrack = user.govTrack === '직접 입력' ? user.govTrackCustom : user.govTrack;
+            const finalGovRegion = user.govRegion === '직접 입력' ? user.govRegionCustom : user.govRegion;
+            pathHTML = `<h4>🏛️ 공무원 임용 목표</h4>
+                        <p>지망 직군(직렬): <strong>${finalGovTrack}</strong></p>
+                        <p>근무 희망 기관/지역: <strong>${finalGovRegion}</strong></p>`;
+        } else if(user.path === 'biz') {
+            const finalBizField = user.bizField === '직접 입력' ? user.bizFieldCustom : user.bizField;
+            pathHTML = `<h4>🚀 자영업 및 창업 전선 진입</h4>
+                        <p>도전 분야: <strong>${finalBizField}</strong></p>
+                        <p>비즈니스 계획: <strong>${user.bizPlan || '포트폴리오 창업 설계'}</strong></p>`;
+        }
+
+        let html = `
+            <div class="timeline-item">
+                <div class="timeline-age">현재 (중3) ~ 청소년기 (16세~19세)</div>
+                <div class="timeline-content">
+                    <h4>🏫 고등학교 진로: ${user.hsName} (${typeLabel})</h4>
+                    <p>📍 위치: <strong>${user.hsLoc}</strong></p>
+                    <p>학업과 기술 명장을 목표로 기반 역량을 축적함.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-age">청소년기 ~ 사회초년생 진입 (학업 및 커리어 기초)</div>
+                <div class="timeline-content">${pathHTML}</div>
+            </div>
+        `;
+
+        if(user.gender === 'male') {
+            html += `
+                <div class="timeline-item">
+                    <div class="timeline-age">사회초년생 (군 복무 계획)</div>
+                    <div class="timeline-content">
+                        <h4>🪖 군 복무: ${user.mil}</h4>
+                        <p>체력 단련과 조직 내 소통을 배우며 미래를 탄탄히 다짐.</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        // 어른이 된 나의 취업 과정, 연봉 및 지역 설계 데이터 타임라인 주입
+        html += `
+            <div class="timeline-item">
+                <div class="timeline-age">사회초년생 ~ 어엿한 사회인 (본격 커리어 빌딩)</div>
+                <div class="timeline-content">
+                    <h4>💎 본격 커리어 및 자립 포트폴리오</h4>
+                    <p>🎯 집중 준비 역량: <strong>${user.prepActivity}</strong></p>
+                    <p>📍 희망 근무 지역: <strong>${user.workRegion}</strong></p>
+                    <p>💵 기대 시작 연봉: <strong>${user.targetSalary}</strong></p>
+                    <p>🏢 최종 안착 목표: <strong>${user.finalEmployer}</strong></p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-age">어엿한 사회인 (라이프스타일 구축 및 성찰)</div>
+                <div class="timeline-content">
+                    <h4>💼 삶의 양식과 가족·거주 형태 구축</h4>
+                    <p>💍 가족관 유형: <strong>${user.marriage === '결혼' ? '결혼 (희망 계획 나이: ' + (document.getElementById('marriageAgeInput').value || '미정') + ')' : '비혼'}</strong></p>
+                    <p>🏠 거주 형태: <strong>${user.housing === '직접 입력' ? (document.getElementById('homeCustomInput').value || '직접 입력') : user.housing}</strong></p>
+                    <p>💖 선택한 인생 핵심 가치: <strong style="color: var(--primary);">${user.selectedValues.join(', ')}</strong></p>
+                    <p>선택한 거주 환경을 거점으로 안정적인 자립 기반을 갖춰나가며, 인생 전체에 대한 자아 성찰을 이어갑니다.</p>
+                    <div style="margin-top: 10px; padding: 12px; background: #fff; border-radius: 6px; border: 1px solid var(--border); font-size: 15px;">
+                        <strong>✍️ 나의 삶에 대한 성찰적 가치관 다짐:</strong><br>
+                        <span style="color: var(--primary); font-style: italic;">"${document.getElementById('lifeReflectionInput').value || '미입력'}"</span>
+                    </div>
+                </div>
+            </div>
+        `;
+        document.getElementById('timeline').innerHTML = html;
+        
+        // AI 상태 컨테이너 초기화
+        document.getElementById('aiContainer').style.display = 'block';
+        document.getElementById('aiLoading').style.display = 'none';
+        document.getElementById('aiResult').style.display = 'none';
+    }
+
+    // ✨ Gemini API를 활용한 로드맵 피드백 기능 추가
+    async function getAiCareerFeedback() {
+        const btnAnalyze = document.getElementById('btnAiAnalyze');
+        const container = document.getElementById('aiContainer');
+        const loading = document.getElementById('aiLoading');
+        const resultDiv = document.getElementById('aiResult');
+
+        container.style.display = 'none';
+        loading.style.display = 'block';
+
+        const name = document.getElementById('stuName').value || '학생';
+        const cls = document.getElementById('classNum').value;
+        const num = document.getElementById('stuNum').value;
+        
+        // 프롬프트 가공을 위한 유저 로드맵 텍스트 구성 (인생설계 지표 및 공무원/창업/대학원 지표 연계)
+        let userProfile = `
+        - 학생 이름: ${name} (포항제철중 3학년 ${cls}반 ${num}번)
+        - 성별: ${user.gender === 'male' ? '남성' : '여성'}
+        - 고등학교 지망: ${user.hsName} (계열: ${user.hsType}, 위치: ${user.hsLoc})
+        `;
+
+        if (user.path === 'college') {
+            userProfile += `
+            - 대학 지망 트랙: 대학교 진학 (${user.collegeType})
+            - 목표 대학교: ${user.univ}
+            - 전공 분야: ${user.major}
+            - 상세 학과: ${user.majorDetail}
+            - 대학 졸업 후 선택 진로: ${user.postGradPath} (상세: ${user.postGradPath === '취업' ? user.univCompany : user.gradResearch})
+            `;
+        } else if (user.path === 'job') {
+            userProfile += `
+            - 대학 지망 트랙: 취업/기술직 진출
+            - 직무 파트: ${user.job}
+            - 목표 기업: ${user.targetComp}
+            `;
+        } else if (user.path === 'gov') {
+            userProfile += `
+            - 대학 지망 트랙: 공무원 임용 준비 (직렬: ${user.govTrack === '직접 입력' ? user.govTrackCustom : user.govTrack}, 지역: ${user.govRegion === '직접 입력' ? user.govRegionCustom : user.govRegion})
+            `;
+        } else if (user.path === 'biz') {
+            userProfile += `
+            - 대학 지망 트랙: 자영업 / 기술 창업 전선 진입 (분야: ${user.bizField === '직접 입력' ? user.bizFieldCustom : user.bizField}, 계획: ${user.finalEmployer})
+            `;
+        }
+
+        if (user.gender === 'male') {
+            userProfile += `- 군 복무 계획: ${user.mil}\n`;
+        }
+
+        // '어른이 된 나' 및 신설 가치 키워드 지표로 통일하여 프롬프트 구성
+        userProfile += `
+        - 어른이 된 나의 커리어 핵심 준비 수단: ${user.prepActivity}
+        - 어른이 된 나의 주 희망 정착 근무 지역: ${user.workRegion}
+        - 어른이 된 나의 희망 초봉 범위: ${user.targetSalary}
+        - 어른이 된 나의 최종 목표 취업 대상: ${user.finalEmployer}
+        - 어른이 된 나의 라이프스타일: 가족관(${user.marriage === '결혼' ? '결혼 (희망 계획 나이:' + document.getElementById('marriageAgeInput').value + ')' : '비혼'}), 거주 형태(${user.housing === '직접 입력' ? document.getElementById('homeCustomInput').value : user.housing})
+        - 내가 어른이 되며 가장 타협할 수 없는 최고의 가치관들: ${user.selectedValues.join(', ')}
+        - 평생의 궁극적 인생 가치관 성찰 다짐: ${document.getElementById('lifeReflectionInput').value}
+        `;
+
+        const systemInstruction = `
+        당신은 포항 제철중학교 학생들을 전문적으로 지도하는 미래지향적이고 격려 가득한 진로 및 진학 전문 컨설턴트 '✨ AI 진로 가이드'입니다.
+        학생이 설계한 인생 로드맵을 보고 맞춤형 분석 보고서를 한국어로 작성해야 합니다.
+        다음 가이드라인을 엄격히 준수하여 답변하십시오:
+        1. 첫머리에 학생의 이름을 다정하고 따뜻하게 불러주며 로드맵 설계에 대한 칭찬과 응원의 말을 2~3문장으로 전하세요.
+        2. 이 학생이 목표 고등학교(${user.hsName}) 및 진로 계획, 역량 자산, 최종 목표 기업, 가구 설계와 최종 가치관 성찰 내용 및 선택한 인생 가치들(${user.selectedValues.join(', ')})까지 복합적으로 분석하여 '지금(중학교 3학년 및 다가올 고1 시기) 당장 실천할 수 있는 구체적인 행동 지침 및 학습 조언'을 3가지 구체적인 단계로 제공하십시오.
+        3. 20대/30대에 전공 및 직무 역량을 한 단계 높이기 위해 읽어야 할 책이나 필수적으로 키워야 하는 소프트 스킬(소통, 끈기 등) 또는 하드 스킬(외국어, 코딩, 전자기술 등) 1가지를 강력히 권해주십시오.
+        4. 중요!!! 중학교 3학년인 지금 이 순간 어떤 공부나 태도에 가장 최우선으로 집중해야 할지에 대한 핵심적이고 실천 가능한 마지막 한 줄 조언(강렬하고 울림이 있는 한 문장)을 피드백 맨 하단에 별도의 단락이나 볼드체, 인용구 형식 등으로 확실히 강조하여 포함시켜 주십시오. (예: "중학교 3학년인 지금, OOO 학생이 집중해야 할 마지막 한 줄 조언: ...")
+        5. 마크다운 형식을 사용하여 가독성 높고 세련되게 출력하십시오.
+        `;
+
+        const prompt = `다음 학생의 진로 포트폴리오 정보를 전문적으로 분석하고 맞춤 처방 조언을 기술해 주세요:\n${userProfile}`;
+
+        // Gemini API 호출을 위한 백오프 및 재시도 로직 구현
+        const apiKey = ""; // API Key 주입 런타임 수신 전용 공란 보존
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+        
+        const payload = {
+            contents: [{ parts: [{ text: prompt }] }],
+            systemInstruction: { parts: [{ text: systemInstruction }] }
+        };
+
+        let delay = 1000;
+        let success = false;
+        let responseText = "";
+
+        for (let attempt = 1; attempt <= 5; attempt++) {
+            try {
+                const response = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                if (!response.ok) throw new Error(`HTTP Error Status: ${response.status}`);
+                
+                const resultJson = await response.json();
+                responseText = resultJson.candidates?.[0]?.content?.parts?.[0]?.text;
+                if (responseText) {
+                    success = true;
+                    break;
+                }
+            } catch (err) {
+                if (attempt === 5) {
+                    console.error("Gemini API call failed after 5 attempts:", err);
+                    break;
+                }
+                await new Promise(resolve => setTimeout(resolve, delay));
+                delay *= 2; // 지수 백오프: 1s, 2s, 4s, 8s, 16s
+            }
+        }
+
+        loading.style.display = 'none';
+
+        if (success && responseText) {
+            resultDiv.style.display = 'block';
+            
+            // marked 파싱 전, 줄바꿈 등을 고치고 마지막 조언 블록 스타일 데코레이션 가미하는 로직
+            let parsedText = marked.parse(responseText);
+            
+            // 마지막 한줄 조언 강조 스타일 클래스 주입 시도 (AI 답변 유도 규격 지원)
+            parsedText = parsedText.replace(/<blockquote>/g, '<div class="final-advice">').replace(/<\/blockquote>/g, '</div>');
+            
+            resultDiv.innerHTML = parsedText;
+        } else {
+            container.style.display = 'block';
+            showAlert("AI 피드백 데이터를 생성하지 못했습니다. 네트워크 연결 상태를 확인하고 잠시 후 다시 시도해 주세요.");
+        }
+    }
+
+    // 🌐 구글 스프레드시트 실시간 데이터 전송 함수 추가
+    async function submitToGoogleSheet() {
+        const cls = document.getElementById('classNum').value;
+        const num = document.getElementById('stuNum').value;
+        const name = document.getElementById('stuName').value;
+
+        // 최종 제출 패킷 생성 (인생가치관성찰 헤더에 선택된 가치 키워드 리스트를 괄호 처리하여 성찰 일기 내용과 병합 배달)
+        const payload = {
+            timestamp: new Date().toLocaleString('ko-KR'),
+            classNum: cls,
+            stuNum: num,
+            stuName: name,
+            gender: user.gender === 'male' ? '남학생' : '여학생',
+            hsType: user.hsType,
+            hsName: user.hsName,
+            hsLoc: user.hsLoc,
+            path: user.path === 'college' ? '대학교 진학' : (user.path === 'job' ? '취업/기술직' : (user.path === 'gov' ? '공무원 준비' : '자영업/창업')),
+            collegeType: user.collegeType || 'N/A',
+            univ: user.univ || 'N/A',             // 'univName' 대신 'univ'로 일치화
+            major: user.major || 'N/A',           // 'majorGroup' 대신 'major'로 일치화
+            majorDetail: user.majorDetail || 'N/A',
+            postGradPath: user.postGradPath || 'N/A',
+            targetUnivCompany: user.univCompany || 'N/A',
+            targetGradResearch: user.gradResearch || 'N/A',
+            jobPart: user.job || 'N/A',
+            targetCompany: user.targetComp || 'N/A',
+            govTrack: user.govTrack === '직접 입력' ? user.govTrackCustom : (user.govTrack || 'N/A'),
+            govRegion: user.govRegion === '직접 입력' ? user.govRegionCustom : (user.govRegion || 'N/A'),
+            bizField: user.bizField === '직접 입력' ? user.bizFieldCustom : (user.bizField || 'N/A'),
+            bizPlan: user.bizPlan || 'N/A',
+            military: user.gender === 'male' ? user.mil : '해당 없음 (여학생)',
+            prepActivity: user.prepActivity,
+            workRegion: user.workRegion,
+            targetSalary: user.targetSalary,
+            finalEmployer: user.finalEmployer,
+            marriage: user.marriage === '결혼' ? `결혼 (희망 나이: ${user.marriageAge})` : '비혼',
+            housing: user.housing === '직접 입력' ? user.housingCustom : user.housing,
+            lifeReflection: `[핵심가치: ${user.selectedValues.join(', ')}] ${document.getElementById('lifeReflectionInput').value}`
+        };
+
+        // 전송 상태 모달 띄우기
+        const alertBg = document.getElementById('alertBg');
+        const customAlert = document.getElementById('customAlert');
+        const alertMsg = document.getElementById('alertMessage');
+
+        // 연동 URL 설정 확인
+        if (!GOOGLE_WEB_APP_URL) {
+            // 구글 웹 앱 URL이 설정되지 않았을 경우, 시뮬레이션으로 학생에게 성공 알림 제공 및 콘솔 출력
+            console.log("구글 웹 앱 주소가 등록되지 않아 시뮬레이션 제출을 수행합니다.", payload);
+            alertMsg.innerHTML = `
+                <div style="text-align: left; font-size: 15px; line-height: 1.6;">
+                    <p style="font-size: 18px; font-weight: bold; color: var(--primary); margin-bottom: 10px; text-align: center;">🎉 시뮬레이션 제출 성공!</p>
+                    <p>현재 HTML 코드 내부의 <b>GOOGLE_WEB_APP_URL</b> 변수가 비어 있어 가상 전송을 성공적으로 마쳤습니다.</p>
+                    <p style="margin-top: 10px; border-top: 1px dashed #e2e8f0; padding-top: 10px; font-size: 13px; color: var(--text-light);">
+                        * 실제로 선생님 구글 시트에 누적 저장하시려면 하단의 <b>Google Apps Script</b> 연동 안내서를 보고 URL 주소를 이식해 주세요!
+                    </p>
+                </div>
+            `;
+            alertBg.style.display = 'block';
+            customAlert.style.display = 'block';
+            return;
+        }
+
+        // 실제 전송 중 UI 연출
+        alertMsg.innerHTML = `
+            <div style="text-align: center; padding: 10px;">
+                <div class="spinner"></div>
+                <p style="margin-top: 15px; font-weight: bold; color: var(--primary); font-size: 18px;">스프레드시트에 결과를 기록하고 있습니다...</p>
+            </div>
+        `;
+        alertBg.style.display = 'block';
+        customAlert.style.display = 'block';
+
+        try {
+            const queryParams = new URLSearchParams(payload).toString();
+            const response = await fetch(`${GOOGLE_WEB_APP_URL}?${queryParams}`, {
+                method: 'GET', // Apps Script GET 처리기가 리다이렉션을 가장 안전하게 다룹니다.
+                mode: 'no-cors' // CORS 차단 우회
+            });
+
+            // no-cors 모드는 opaque 응답을 주므로 완벽한 ok 판정은 생략하고 성공 팝업 송출
+            alertMsg.innerHTML = `
+                <div style="text-align: center; padding: 10px;">
+                    <i class="fa-solid fa-cloud-arrow-up" style="font-size: 54px; color: var(--success); margin-bottom: 20px;"></i>
+                    <p style="font-size: 20px; font-weight: bold; color: var(--text-dark);">📤 제출 완료!</p>
+                    <p style="font-size: 16px; color: var(--text-light); margin-top: 10px;">인생 로드맵이 구글 스프레드시트에 성공적으로 전송 및 기록되었습니다.</p>
+                </div>
+            `;
+        } catch (error) {
+            console.error("스프레드시트 전송 오류:", error);
+            alertMsg.innerHTML = `
+                <div style="text-align: center; color: #ef4444; padding: 10px;">
+                    <i class="fa-solid fa-triangle-exclamation" style="font-size: 54px; margin-bottom: 20px;"></i>
+                    <p style="font-size: 18px; font-weight: bold;">전송 중 네트워크 오류 발생</p>
+                    <p style="font-size: 15px; color: var(--text-light); margin-top: 10px;">URL 주소를 다시 점검하시거나 잠시 후 다시 시도해 주세요.</p>
+                </div>
+            `;
+        }
+    }
+</script>
+</body>
+</html>
